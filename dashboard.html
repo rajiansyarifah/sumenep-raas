@@ -1,0 +1,159 @@
+<?php
+session_start();
+
+if (!isset($_SESSION["admin_id"])) {
+    header("Location: login.php");
+    exit;
+}
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Lintas Raas</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #172b45;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            padding: 30px 20px;
+            background: #092342;
+            color: white;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #174d7d;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
+        }
+
+        .welcome h1 {
+            color: #123d69;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
+        }
+
+        .card h3 {
+            color: #123d69;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 11px 17px;
+            background: #123d69;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>Lintas Raas</h2>
+
+    <a href="dashboard.php" class="active">Dashboard</a>
+    <a href="tambah-jadwal.php">Tambah Jadwal</a>
+    <a href="../jadwal.php">Lihat Jadwal Website</a>
+    <a href="logout.php">Keluar</a>
+</aside>
+
+<main class="main">
+    <section class="welcome">
+        <h1>Dashboard Admin</h1>
+
+        <p>
+            Selamat datang,
+            <strong>
+                <?= htmlspecialchars($_SESSION["admin_username"]) ?>
+            </strong>
+        </p>
+
+        <p>
+            Kelola informasi dan jadwal kapal penyeberangan
+            Lintas Raas melalui halaman administrasi ini.
+        </p>
+    </section>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Jadwal Kapal</h3>
+            <p>Tambahkan jadwal penyeberangan baru.</p>
+            <a href="tambah-jadwal.php">Tambah Jadwal</a>
+        </div>
+
+        <div class="card">
+            <h3>Website Pengunjung</h3>
+            <p>Lihat jadwal kapal yang ditampilkan kepada pengunjung.</p>
+            <a href="../jadwal.php">Lihat Website</a>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

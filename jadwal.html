@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Kapal | Lintas Raas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="main-header">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">LR</div>
+            <div class="brand-text">
+                <strong>LINTAS RAAS</strong>
+                <span>LAYANAN PENYEBERANGAN</span>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false">☰</button>
+
+        <nav class="main-nav" id="navLinks">
+            <a href="index.html">Beranda</a>
+            <a href="jadwal.html">Jadwal Kapal</a>
+            <a href="armada.html">Armada</a>
+            <a href="informasi.html">Informasi</a>
+            <a href="pengumuman.html">Pengumuman</a>
+            <a href="kontak.html">Kontak</a>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- HEADER HALAMAN -->
+        <section class="schedule-hero">
+            <div class="schedule-hero-content">
+                <span class="section-label">INFORMASI PERJALANAN</span>
+                <h1>Jadwal Kapal Penyeberangan</h1>
+                <p>
+                    Temukan informasi keberangkatan kapal
+                    untuk perjalanan Kalianget menuju Pulau Raas
+                    dan sebaliknya.
+                </p>
+
+                <div class="breadcrumb">
+                    <a href="index.html">Beranda</a>
+                    <span>›</span>
+                    <strong>Jadwal Kapal</strong>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- INFORMASI RUTE -->
+        <section class="schedule-route-section">
+
+            <div class="schedule-route-card">
+
+                <div class="schedule-route-location">
+                    <div class="schedule-port-icon">⚓</div>
+                    <div>
+                        <span>PELABUHAN ASAL</span>
+                        <h2>Kalianget</h2>
+                        <p>Kabupaten Sumenep</p>
+                    </div>
+                </div>
+
+                <div class="schedule-route-middle">
+                    <span>RUTE PENYEBERANGAN</span>
+                    <div class="schedule-route-line">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </div>
+                    <strong>↔</strong>
+                </div>
+
+                <div class="schedule-route-location">
+                    <div class="schedule-port-icon">⚓</div>
+                    <div>
+                        <span>PELABUHAN TUJUAN</span>
+                        <h2>Pulau Raas</h2>
+                        <p>Kabupaten Sumenep</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PENCARIAN JADWAL -->
+        <section class="schedule-search-section">
+
+            <div class="schedule-title">
+                <span class="section-label">CARI KEBERANGKATAN</span>
+                <h2>Temukan Jadwal Kapal</h2>
+                <p>
+                    Gunakan fitur pencarian untuk menemukan
+                    informasi keberangkatan kapal.
+                </p>
+            </div>
+
+            <form class="schedule-search-form" id="scheduleSearchForm">
+
+                <div class="schedule-input-group">
+                    <label for="namaKapal">Nama Kapal</label>
+                    <input
+                        type="text"
+                        id="namaKapal"
+                        placeholder="Masukkan nama kapal">
+                </div>
+
+                <div class="schedule-input-group">
+                    <label for="rute">Rute Perjalanan</label>
+                    <select id="rute">
+                        <option value="semua">Semua Rute</option>
+                        <option value="kalianget">Kalianget - Raas</option>
+                        <option value="raas">Raas - Kalianget</option>
+                    </select>
+                </div>
+
+                <div class="schedule-input-group">
+                    <label for="hari">Hari Keberangkatan</label>
+                    <select id="hari">
+                        <option value="semua">Semua Hari</option>
+                        <option value="senin">Senin</option>
+                        <option value="selasa">Selasa</option>
+                        <option value="rabu">Rabu</option>
+                        <option value="kamis">Kamis</option>
+                        <option value="jumat">Jumat</option>
+                        <option value="sabtu">Sabtu</option>
+                        <option value="minggu">Minggu</option>
+                    </select>
+                </div>
+
+                <div class="schedule-search-buttons">
+                    <button type="submit" class="btn-primary">
+                        <span>⌕</span> Cari Jadwal
+                    </button>
+
+                    <button type="reset" class="btn-reset">
+                        Reset
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- TABEL JADWAL -->
+        <section class="schedule-table-section">
+
+            <div class="schedule-table-heading">
+                <div>
+                    <span class="section-label">DAFTAR KEBERANGKATAN</span>
+                    <h2>Informasi Jadwal Kapal</h2>
+                    <p>Informasi jadwal sesuai pembaruan resmi.</p>
+                </div>
+
+                <span class="schedule-data-status">
+                    <i></i> Data Jadwal
+                </span>
+            </div>
+
+            <div class="schedule-table-wrapper">
+
+                <table class="schedule-data-table">
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Kapal</th>
+                            <th>Pelabuhan Asal</th>
+                            <th>Pelabuhan Tujuan</th>
+                            <th>Hari</th>
+                            <th>Jam Berangkat</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="scheduleBody">
+                        <tr>
+                            <td colspan="7" class="schedule-no-data">
+                                <div class="no-data-icon">◷</div>
+                                <strong>Jadwal Belum Tersedia</strong>
+                                <p>
+                                    Informasi jadwal resmi belum dimasukkan.
+                                    Silakan periksa kembali halaman ini
+                                    untuk pembaruan berikutnya.
+                                </p>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="schedule-note">
+                * Jadwal keberangkatan dapat berubah sesuai kondisi
+                operasional dan informasi resmi dari pihak terkait.
+            </p>
+
+        </section>
+
+
+        <!-- PANDUAN PENUMPANG -->
+        <section class="departure-info-section">
+
+            <div class="schedule-title">
+                <span class="section-label">PANDUAN PERJALANAN</span>
+                <h2>Persiapan Sebelum Berangkat</h2>
+                <p>Beberapa hal yang perlu diperhatikan sebelum melakukan penyeberangan.</p>
+            </div>
+
+            <div class="departure-info-grid">
+
+                <article class="departure-info-card">
+                    <div class="departure-info-icon">◷</div>
+                    <h3>Datang Lebih Awal</h3>
+                    <p>
+                        Usahakan tiba di pelabuhan lebih awal
+                        untuk mempersiapkan proses keberangkatan.
+                    </p>
+                </article>
+
+                <article class="departure-info-card">
+                    <div class="departure-info-icon">▤</div>
+                    <h3>Persiapkan Dokumen</h3>
+                    <p>
+                        Siapkan tiket dan dokumen perjalanan
+                        yang diperlukan sebelum naik kapal.
+                    </p>
+                </article>
+
+                <article class="departure-info-card">
+                    <div class="departure-info-icon">⚓</div>
+                    <h3>Ikuti Arahan Petugas</h3>
+                    <p>
+                        Patuhi arahan petugas pelabuhan dan
+                        ketentuan keselamatan selama perjalanan.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- BANTUAN -->
+        <section class="schedule-help">
+            <div>
+                <span class="section-label">INFORMASI LEBIH LANJUT</span>
+                <h2>Butuh Informasi Penyeberangan?</h2>
+                <p>
+                    Kunjungi halaman kontak untuk melihat informasi
+                    layanan dan menyampaikan pertanyaan.
+                </p>
+            </div>
+
+            <a href="kontak.html" class="btn-light">
+                Hubungi Kami →
+            </a>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-about">
+                <a href="index.html" class="brand footer-brand">
+                    <div class="brand-icon">LR</div>
+                    <div class="brand-text">
+                        <strong>LINTAS RAAS</strong>
+                        <span>LAYANAN PENYEBERANGAN</span>
+                    </div>
+                </a>
+
+                <p>
+                    Media informasi penyeberangan laut
+                    rute Kalianget – Pulau Raas,
+                    Kabupaten Sumenep.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Navigasi</h3>
+                <a href="index.html">Beranda</a>
+                <a href="jadwal.html">Jadwal Kapal</a>
+                <a href="armada.html">Armada</a>
+                <a href="informasi.html">Informasi</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Lainnya</h3>
+                <a href="pengumuman.html">Pengumuman</a>
+                <a href="kontak.html">Kontak</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="currentYear"></span> Lintas Raas. All Rights Reserved.</p>
+            <p>Informasi penyeberangan Kalianget – Raas</p>
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

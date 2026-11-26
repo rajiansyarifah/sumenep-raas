@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Terbaru | Lintas Raas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="main-header">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">LR</div>
+            <div class="brand-text">
+                <strong>LINTAS RAAS</strong>
+                <span>LAYANAN PENYEBERANGAN</span>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+
+        <nav class="main-nav" id="navLinks">
+            <a href="index.html">Beranda</a>
+            <a href="jadwal.html">Jadwal Kapal</a>
+            <a href="armada.html">Armada</a>
+            <a href="informasi.html">Informasi</a>
+            <a href="pengumuman.html" class="active">Pengumuman</a>
+            <a href="kontak.html">Kontak</a>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="announcement-hero">
+            <div class="announcement-hero-content">
+                <span class="announcement-eyebrow">PUSAT INFORMASI LINTAS RAAS</span>
+
+                <h1>Pengumuman &<br>
+                    <span>Informasi Terbaru</span>
+                </h1>
+
+                <p>
+                    Dapatkan informasi dan pemberitahuan seputar
+                    layanan penyeberangan Kalianget – Pulau Raas
+                    dalam satu halaman.
+                </p>
+
+                <a href="#daftar-pengumuman" class="announcement-hero-button">
+                    Lihat Pengumuman ↓
+                </a>
+            </div>
+
+            <div class="announcement-hero-decoration">📢</div>
+
+            <div class="announcement-hero-bottom">
+                <span>PENGUMUMAN RESMI</span>
+                <span>KALIANGET — RAAS</span>
+            </div>
+        </section>
+
+
+        <!-- PENGUMUMAN UTAMA -->
+        <section class="announcement-feature-section">
+            <div class="announcement-feature">
+                <div class="announcement-feature-label">
+                    <span class="announcement-pulse"></span>
+                    INFORMASI PENTING
+                </div>
+
+                <div class="announcement-feature-content">
+                    <div>
+                        <span class="announcement-category">PEMBERITAHUAN</span>
+                        <h2>Pastikan Memeriksa Informasi Sebelum Berangkat</h2>
+                        <p>
+                            Penumpang diimbau untuk selalu memeriksa
+                            informasi jadwal dan pemberitahuan operasional
+                            sebelum melakukan perjalanan penyeberangan.
+                        </p>
+                        <span class="announcement-example-note">
+                            Contoh konten — sesuaikan dengan pengumuman resmi.
+                        </span>
+                    </div>
+
+                    <div class="announcement-feature-icon">⚓</div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- DAFTAR PENGUMUMAN -->
+        <section class="announcement-list-section" id="daftar-pengumuman">
+
+            <div class="announcement-heading">
+                <div>
+                    <span class="announcement-section-label">PUSAT PEMBERITAHUAN</span>
+                    <h2>Daftar Pengumuman</h2>
+                    <p>Temukan informasi sesuai kategori yang Anda butuhkan.</p>
+                </div>
+
+                <span class="announcement-total">ARSIP INFORMASI</span>
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="announcement-toolbar">
+                <div class="announcement-search">
+                    <span>⌕</span>
+                    <input type="text" id="announcementSearch"
+                        placeholder="Cari pengumuman...">
+                </div>
+
+                <select id="announcementCategory">
+                    <option value="semua">Semua Kategori</option>
+                    <option value="jadwal">Jadwal Kapal</option>
+                    <option value="operasional">Operasional</option>
+                    <option value="pelayanan">Pelayanan</option>
+                    <option value="keselamatan">Keselamatan</option>
+                </select>
+            </div>
+
+
+            <!-- FILTER -->
+            <div class="announcement-filters">
+                <button class="announcement-filter active" data-filter="semua">
+                    Semua
+                </button>
+
+                <button class="announcement-filter" data-filter="jadwal">
+                    Jadwal Kapal
+                </button>
+
+                <button class="announcement-filter" data-filter="operasional">
+                    Operasional
+                </button>
+
+                <button class="announcement-filter" data-filter="pelayanan">
+                    Pelayanan
+                </button>
+
+                <button class="announcement-filter" data-filter="keselamatan">
+                    Keselamatan
+                </button>
+            </div>
+
+
+            <!-- KARTU PENGUMUMAN -->
+            <div class="announcement-grid" id="announcementGrid">
+
+                <article class="announcement-item" data-category="jadwal">
+                    <div class="announcement-item-top">
+                        <span class="announcement-item-category">JADWAL KAPAL</span>
+                        <span class="announcement-item-number">01</span>
+                    </div>
+
+                    <div class="announcement-item-icon">🗓️</div>
+
+                    <h3>Informasi Jadwal Keberangkatan Kapal</h3>
+
+                    <p>
+                        Penumpang dapat memeriksa informasi jadwal
+                        keberangkatan melalui halaman Jadwal Kapal
+                        sebelum menuju pelabuhan.
+                    </p>
+
+                    <div class="announcement-item-footer">
+                        <span>Contoh pengumuman</span>
+                        <a href="jadwal.html">Lihat Jadwal →</a>
+                    </div>
+                </article>
+
+
+                <article class="announcement-item" data-category="operasional">
+                    <div class="announcement-item-top">
+                        <span class="announcement-item-category">OPERASIONAL</span>
+                        <span class="announcement-item-number">02</span>
+                    </div>
+
+                    <div class="announcement-item-icon">🚢</div>
+
+                    <h3>Informasi Layanan Penyeberangan</h3>
+
+                    <p>
+                        Perhatikan informasi operasional kapal
+                        dan ikuti arahan petugas selama berada
+                        di area pelabuhan.
+                    </p>
+
+                    <div class="announcement-item-footer">
+                        <span>Contoh pengumuman</span>
+                        <a href="informasi.html">Selengkapnya →</a>
+                    </div>
+                </article>
+
+
+                <article class="announcement-item" data-category="pelayanan">
+                    <div class="announcement-item-top">
+                        <span class="announcement-item-category">PELAYANAN</span>
+                        <span class="announcement-item-number">03</span>
+                    </div>
+
+                    <div class="announcement-item-icon">🎫</div>
+
+                    <h3>Persiapan Sebelum Melakukan Perjalanan</h3>
+
+                    <p>
+                        Siapkan tiket dan dokumen perjalanan
+                        serta datang lebih awal untuk mengikuti
+                        proses pelayanan di pelabuhan.
+                    </p>
+
+                    <div class="announcement-item-footer">
+                        <span>Contoh pengumuman</span>
+                        <a href="informasi.html">Selengkapnya →</a>
+                    </div>
+                </article>
+
+
+                <article class="announcement-item" data-category="keselamatan">
+                    <div class="announcement-item-top">
+                        <span class="announcement-item-category">KESELAMATAN</span>
+                        <span class="announcement-item-number">04</span>
+                    </div>
+
+                    <div class="announcement-item-icon">🛟</div>
+
+                    <h3>Imbauan Keselamatan Penumpang</h3>
+
+                    <p>
+                        Seluruh penumpang diharapkan mengikuti
+                        arahan awak kapal dan memperhatikan
+                        fasilitas keselamatan yang tersedia.
+                    </p>
+
+                    <div class="announcement-item-footer">
+                        <span>Contoh pengumuman</span>
+                        <a href="informasi.html">Selengkapnya →</a>
+                    </div>
+                </article>
+
+
+                <article class="announcement-item" data-category="operasional">
+                    <div class="announcement-item-top">
+                        <span class="announcement-item-category">OPERASIONAL</span>
+                        <span class="announcement-item-number">05</span>
+                    </div>
+
+                    <div class="announcement-item-icon">📢</div>
+
+                    <h3>Pembaruan Informasi Operasional</h3>
+
+                    <p>
+                        Periksa halaman pengumuman secara berkala
+                        untuk mengetahui pemberitahuan terbaru
+                        mengenai layanan penyeberangan.
+                    </p>
+
+                    <div class="announcement-item-footer">
+                        <span>Contoh pengumuman</span>
+                        <a href="kontak.html">Hubungi Kami →</a>
+                    </div>
+                </article>
+
+
+                <article class="announcement-item" data-category="pelayanan">
+                    <div class="announcement-item-top">
+                        <span class="announcement-item-category">PELAYANAN</span>
+                        <span class="announcement-item-number">06</span>
+                    </div>
+
+                    <div class="announcement-item-icon">👨‍✈️</div>
+
+                    <h3>Informasi Pelayanan di Pelabuhan</h3>
+
+                    <p>
+                        Ikuti petunjuk petugas dan pastikan
+                        proses pelayanan dilakukan sesuai
+                        ketentuan yang berlaku.
+                    </p>
+
+                    <div class="announcement-item-footer">
+                        <span>Contoh pengumuman</span>
+                        <a href="informasi.html">Selengkapnya →</a>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="announcement-empty" id="announcementEmpty" hidden>
+                <div>🔎</div>
+                <h3>Pengumuman Tidak Ditemukan</h3>
+                <p>Coba gunakan kata kunci atau kategori lainnya.</p>
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+        <section class="announcement-contact">
+            <div>
+                <span class="announcement-section-label">BUTUH INFORMASI?</span>
+                <h2>Jangan Lewatkan Informasi Penting</h2>
+                <p>
+                    Pastikan Anda mendapatkan informasi yang tepat
+                    sebelum melakukan perjalanan.
+                </p>
+            </div>
+
+            <a href="kontak.html">Hubungi Kami →</a>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div>
+                <h3>LINTAS RAAS</h3>
+                <p>Layanan informasi penyeberangan Kalianget – Pulau Raas.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Beranda</a>
+                <a href="jadwal.html">Jadwal Kapal</a>
+                <a href="armada.html">Armada</a>
+                <a href="informasi.html">Informasi</a>
+                <a href="kontak.html">Kontak</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="currentYear"></span> Lintas Raas. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
