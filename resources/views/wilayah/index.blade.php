@@ -3,42 +3,40 @@
 @section('title', 'Wilayah Kepulauan')
 
 @section('content')
-<div class="max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-8 flex flex-col gap-gutter-lg">
+<!-- Page Header -->
+<x-page-header
+    eyebrow="Cakupan Layanan"
+    icon="map"
+    title="Wilayah Kepulauan Kabupaten Sumenep"
+    subtitle="Daftar pulau dan kawasan layanan transportasi laut terpadu di lingkungan Pemerintah Kabupaten Sumenep."
+    :breadcrumbs="[['label' => 'Wilayah Kepulauan']]"
+    stat-label="Wilayah Aktif"
+    :stat-value="$wilayahs->count() . ' Pulau / Kawasan'"
+    action-label="Cek Jadwal"
+    :action-url="route('jadwal')"
+/>
 
-    <!-- Page Header & Breadcrumb -->
-    <div class="border-b border-outline-variant pb-6 flex flex-col gap-2">
-        <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
-            <a href="{{ route('beranda') }}" class="hover:text-primary">Beranda</a>
-            <span aria-hidden="true">/</span>
-            <span class="text-on-surface font-semibold">Wilayah Kepulauan</span>
-        </nav>
-        <h1 class="font-headline text-headline-lg text-on-surface">
-            Wilayah Kepulauan Kabupaten Sumenep
-        </h1>
-        <p class="font-body text-body-md text-on-surface-variant max-w-3xl">
-            Daftar pulau dan kawasan layanan transportasi laut terpadu di lingkungan Pemerintah Kabupaten Sumenep.
-        </p>
-    </div>
+<div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
 
     <!-- Search Bar -->
-    <section aria-label="Cari Wilayah" class="bg-surface border border-outline-variant rounded-md p-5">
+    <section aria-label="Cari Wilayah" class="bg-white border border-slate-200/90 rounded-xl p-5 shadow-sm">
         <form action="{{ route('wilayah') }}" method="GET" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
             <label class="flex-1 flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-on-surface">Cari Pulau atau Wilayah</span>
+                <span class="text-xs font-semibold text-slate-700">Cari Pulau atau Wilayah</span>
                 <div class="relative flex items-center">
-                    <span aria-hidden="true" class="absolute left-3 text-on-surface-variant pointer-events-none">
+                    <span aria-hidden="true" class="absolute left-3 text-slate-400 pointer-events-none">
                         <i data-lucide="search" class="w-4 h-4"></i>
                     </span>
                     <input type="search" name="q" value="{{ request('q') }}" placeholder="Contoh: Raas, Kangean, Sapudi..."
-                           class="w-full h-10 pl-9 pr-3 rounded border border-outline bg-surface text-on-surface font-body text-body-md placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary">
+                           class="w-full h-10 pl-9 pr-3 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:border-ocean focus:ring-1 focus:ring-ocean">
                 </div>
             </label>
             <div class="flex items-center gap-2">
-                <button type="submit" class="h-10 inline-flex items-center justify-center gap-2 px-5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <button type="submit" class="h-10 inline-flex items-center justify-center gap-2 px-5 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-ocean transition-colors">
                     <span>Cari Wilayah</span>
                 </button>
                 @if(request('q'))
-                    <a href="{{ route('wilayah') }}" class="h-10 inline-flex items-center justify-center px-4 rounded border border-outline bg-surface text-primary font-label text-label-lg hover:bg-surface-container">
+                    <a href="{{ route('wilayah') }}" class="h-10 inline-flex items-center justify-center px-4 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50">
                         Reset
                     </a>
                 @endif
@@ -46,42 +44,34 @@
         </form>
     </section>
 
-    <!-- Islands Grid -->
-    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+    <!-- Islands Grid (4-col balanced grid on desktop) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         @forelse($wilayahs as $w)
-            <a href="{{ route('wilayah.show', $w->slug) }}" class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-5 hover:border-secondary transition-colors duration-state-change">
+            <a href="{{ route('wilayah.show', $w->slug) }}" class="card-hover group bg-white border border-slate-200/90 rounded-xl p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-ocean/50">
                 <div class="flex flex-col gap-3">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="px-2.5 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-md tabular-nums">
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-ocean text-xs font-semibold tabular-nums">
                             {{ $w->pelabahans->count() }} Pelabuhan
                         </span>
-                        <i data-lucide="map-pin" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                        <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 group-hover:text-ocean transition-colors" aria-hidden="true"></i>
                     </div>
-                    <h2 class="font-headline text-title-lg text-on-surface">{{ $w->nama_wilayah }}</h2>
-                    <p class="font-body text-body-md text-on-surface-variant">
-                        {{ $w->deskripsi ?? 'Wilayah kepulauan dengan layanan simpul transportasi laut terpadu Kabupaten Sumenep.' }}
-                    </p>
-
-                    @if($w->pelabahans->count() > 0)
-                        <div class="flex flex-wrap gap-1.5 pt-1">
-                            @foreach($w->pelabahans as $p)
-                                <span class="px-2 py-0.5 rounded bg-surface-container border border-outline-variant font-body text-body-sm text-on-surface">
-                                    {{ $p->nama_pelabuhan }}
-                                </span>
-                            @endforeach
-                        </div>
-                    @endif
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">{{ $w->nama_wilayah }}</h2>
+                        <p class="text-sm text-slate-600 mt-1.5 line-clamp-3">
+                            {{ $w->deskripsi ?? 'Wilayah kepulauan dengan layanan simpul transportasi laut terpadu Kabupaten Sumenep.' }}
+                        </p>
+                    </div>
                 </div>
 
-                <div class="pt-4 border-t border-outline-variant flex items-center justify-between">
-                    <span class="font-label text-label-lg text-secondary">Lihat Detail Rute &amp; Jadwal</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-secondary" aria-hidden="true"></i>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-ocean group-hover:text-navy">
+                    <span>Lihat Detail Rute</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
                 </div>
             </a>
         @empty
-            <div class="col-span-full bg-surface border border-outline-variant rounded-md p-8 text-center">
-                <p class="font-title text-title-md text-on-surface">Wilayah tidak ditemukan</p>
-                <p class="font-body text-body-sm text-on-surface-variant mt-1">Belum ada data wilayah yang sesuai dengan kata kunci pencarian Anda.</p>
+            <div class="col-span-full bg-white border border-slate-200/90 rounded-xl p-8 text-center shadow-sm">
+                <p class="text-base font-semibold text-slate-900">Wilayah tidak ditemukan</p>
+                <p class="text-sm text-slate-500 mt-1">Belum ada data wilayah yang sesuai dengan kata kunci pencarian Anda.</p>
             </div>
         @endforelse
     </section>

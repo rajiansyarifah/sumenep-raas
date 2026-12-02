@@ -5,30 +5,30 @@
 @section('content')
 
 <!-- Hero Section -->
-<section class="relative bg-primary text-on-primary">
-    <div class="relative min-h-[500px] lg:min-h-[560px] flex items-center overflow-hidden">
+<section class="relative bg-navy text-white">
+    <div class="relative min-h-[480px] lg:min-h-[540px] flex items-center overflow-hidden">
         <img src="{{ asset('images/hero-beranda.jpg') }}"
              alt="Kapal penyeberangan Ro-Pax menuju dermaga kepulauan Kabupaten Sumenep"
              class="absolute inset-0 w-full h-full object-cover object-center">
-        <div class="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/65 to-primary/15" aria-hidden="true"></div>
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(9, 29, 48, 0.92) 0%, rgba(15, 41, 66, 0.78) 48%, rgba(15, 41, 66, 0.18) 100%);" aria-hidden="true"></div>
 
-        <div class="relative z-10 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-16 lg:py-20">
-            <div class="max-w-xl flex flex-col gap-5">
-                <p class="animate-hero font-label text-label-md uppercase tracking-wider text-secondary-container">
-                    Sistem Informasi Transportasi Laut Terpadu
-                </p>
-                <h1 class="animate-hero animate-hero-delay-1 font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
-                    Layanan Informasi Pelayaran Kepulauan Kabupaten Sumenep
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="max-w-xl flex flex-col gap-4">
+                <span class="animate-hero inline-flex w-fit items-center gap-2 px-3 py-1 rounded-full bg-ocean text-xs font-semibold tracking-wide text-white uppercase shadow-sm">
+                    Portal Resmi Transportasi Laut
+                </span>
+                <h1 class="animate-hero animate-hero-delay-1 text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-[1.15] tracking-tight drop-shadow-sm">
+                    Layanan Informasi Pelayaran Kepulauan Sumenep
                 </h1>
-                <p class="animate-hero animate-hero-delay-2 font-body text-body-lg text-primary-container/95 text-pretty">
-                    Akses resmi jadwal keberangkatan kapal, informasi pelabuhan, rute penyeberangan antar-pulau, dan pengumuman operasional pelayaran Disperkimhub Kabupaten Sumenep.
+                <p class="animate-hero animate-hero-delay-2 text-base text-slate-100 leading-relaxed">
+                    Akses jadwal keberangkatan kapal, informasi pelabuhan, rute penyeberangan antar-pulau, dan pengumuman operasional Disperkimhub Kabupaten Sumenep.
                 </p>
                 <div class="animate-hero animate-hero-delay-3 flex flex-wrap items-center gap-3 pt-2">
-                    <a href="{{ route('jadwal') }}" class="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface text-primary font-label text-label-lg hover:bg-primary-container transition-all duration-200">
+                    <a href="{{ route('jadwal') }}" class="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white text-navy text-sm font-semibold hover:bg-sky-50 transition-colors shadow-sm">
                         <span>Lihat Semua Jadwal</span>
                         <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
                     </a>
-                    <a href="{{ route('pelabuhan') }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-on-primary/60 text-on-primary font-label text-label-lg hover:bg-surface/10 transition-colors duration-200">
+                    <a href="{{ route('pelabuhan') }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-white/60 bg-navy/40 text-white text-sm font-semibold hover:bg-white/15 transition-colors">
                         <span>Jelajahi Pelabuhan</span>
                     </a>
                 </div>
@@ -37,12 +37,12 @@
     </div>
 
     <!-- Floating Quick Schedule Lookup Bar -->
-    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg relative -mt-12 z-20 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative -mt-10 z-20 pb-10">
         <form action="{{ route('jadwal') }}" method="GET"
-              class="animate-hero animate-hero-delay-4 bg-surface text-on-surface border border-outline-variant rounded-md p-5 lg:p-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-end shadow-[0_12px_32px_rgba(18,48,74,0.08)]">
+              class="animate-hero animate-hero-delay-4 bg-white text-slate-900 border border-slate-200 rounded-xl p-5 grid grid-cols-1 md:grid-cols-4 gap-4 items-end shadow-[0_12px_32px_rgba(15,41,66,0.10)]">
             <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-on-surface">Pelabuhan Asal</span>
-                <select name="asal_id" class="h-10 px-3 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary">
+                <span class="text-xs font-semibold text-slate-700">Pelabuhan Asal</span>
+                <select name="asal_id" class="h-10 px-3 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:border-ocean focus:ring-1 focus:ring-ocean">
                     <option value="">Semua Pelabuhan Asal</option>
                     @foreach($pelabahans as $p)
                         <option value="{{ $p->id }}">{{ $p->nama_pelabuhan }}</option>
@@ -51,8 +51,8 @@
             </label>
 
             <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-on-surface">Pelabuhan Tujuan</span>
-                <select name="tujuan_id" class="h-10 px-3 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary">
+                <span class="text-xs font-semibold text-slate-700">Pelabuhan Tujuan</span>
+                <select name="tujuan_id" class="h-10 px-3 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:border-ocean focus:ring-1 focus:ring-ocean">
                     <option value="">Semua Pelabuhan Tujuan</option>
                     @foreach($pelabahans as $p)
                         <option value="{{ $p->id }}">{{ $p->nama_pelabuhan }}</option>
@@ -61,8 +61,8 @@
             </label>
 
             <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-on-surface">Status Operasional</span>
-                <select name="status" class="h-10 px-3 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary">
+                <span class="text-xs font-semibold text-slate-700">Status Operasional</span>
+                <select name="status" class="h-10 px-3 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:border-ocean focus:ring-1 focus:ring-ocean">
                     <option value="">Semua Status Operasi</option>
                     <option value="Beroperasi">Beroperasi</option>
                     <option value="Jadwal Berubah">Jadwal Berubah</option>
@@ -70,7 +70,7 @@
                 </select>
             </label>
 
-            <button type="submit" class="h-10 inline-flex items-center justify-center gap-2 px-5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-200">
+            <button type="submit" class="h-10 inline-flex items-center justify-center gap-2 px-5 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-ocean transition-colors">
                 <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
                 <span>Cari Jadwal</span>
             </button>
@@ -79,157 +79,146 @@
 </section>
 
 <!-- Key Maritime Infrastructure Summary -->
-<section id="kepulauan" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-10">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-        <a href="{{ route('wilayah') }}" class="card-hover group bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-3 hover:border-secondary">
-            <div class="flex items-center justify-between gap-2">
-                <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Wilayah</span>
-                <span class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center transition-colors duration-200 group-hover:bg-primary group-hover:text-on-primary">
-                    <i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i>
-                </span>
+        <a href="{{ route('wilayah') }}" class="card-hover group bg-white border border-slate-200/90 rounded-xl p-5 flex items-center gap-4 shadow-sm hover:border-ocean/50">
+            <div class="w-11 h-11 rounded-lg bg-sky-50 text-ocean flex items-center justify-center shrink-0 transition-colors group-hover:bg-ocean group-hover:text-white">
+                <i data-lucide="map-pin" class="w-5 h-5" aria-hidden="true"></i>
             </div>
             <div>
-                <p class="font-headline text-headline-lg text-primary tabular-nums">{{ $stats['totalWilayah'] }}</p>
-                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Kepulauan &amp; daratan aktif</p>
+                <p class="text-2xl font-bold text-slate-900 tabular-nums leading-none">{{ $stats['totalWilayah'] }}</p>
+                <p class="text-xs font-semibold text-slate-500 mt-1">Wilayah Kepulauan</p>
             </div>
         </a>
 
-        <a href="{{ route('pelabuhan') }}" class="card-hover group bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-3 hover:border-secondary">
-            <div class="flex items-center justify-between gap-2">
-                <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Pelabuhan</span>
-                <span class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center transition-colors duration-200 group-hover:bg-primary group-hover:text-on-primary">
-                    <i data-lucide="anchor" class="w-4 h-4" aria-hidden="true"></i>
-                </span>
+        <a href="{{ route('pelabuhan') }}" class="card-hover group bg-white border border-slate-200/90 rounded-xl p-5 flex items-center gap-4 shadow-sm hover:border-ocean/50">
+            <div class="w-11 h-11 rounded-lg bg-sky-50 text-ocean flex items-center justify-center shrink-0 transition-colors group-hover:bg-ocean group-hover:text-white">
+                <i data-lucide="anchor" class="w-5 h-5" aria-hidden="true"></i>
             </div>
             <div>
-                <p class="font-headline text-headline-lg text-primary tabular-nums">{{ $stats['totalPelabuhan'] }}</p>
-                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Dermaga feri &amp; perintis</p>
+                <p class="text-2xl font-bold text-slate-900 tabular-nums leading-none">{{ $stats['totalPelabuhan'] }}</p>
+                <p class="text-xs font-semibold text-slate-500 mt-1">Pelabuhan Aktif</p>
             </div>
         </a>
 
-        <a href="{{ route('lintasan') }}" class="card-hover group bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-3 hover:border-secondary">
-            <div class="flex items-center justify-between gap-2">
-                <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Lintasan</span>
-                <span class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center transition-colors duration-200 group-hover:bg-primary group-hover:text-on-primary">
-                    <i data-lucide="navigation" class="w-4 h-4" aria-hidden="true"></i>
-                </span>
+        <a href="{{ route('lintasan') }}" class="card-hover group bg-white border border-slate-200/90 rounded-xl p-5 flex items-center gap-4 shadow-sm hover:border-ocean/50">
+            <div class="w-11 h-11 rounded-lg bg-sky-50 text-ocean flex items-center justify-center shrink-0 transition-colors group-hover:bg-ocean group-hover:text-white">
+                <i data-lucide="navigation" class="w-5 h-5" aria-hidden="true"></i>
             </div>
             <div>
-                <p class="font-headline text-headline-lg text-primary tabular-nums">{{ $stats['totalLintasan'] }}</p>
-                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Rute laut antar-pulau</p>
+                <p class="text-2xl font-bold text-slate-900 tabular-nums leading-none">{{ $stats['totalLintasan'] }}</p>
+                <p class="text-xs font-semibold text-slate-500 mt-1">Rute Lintasan</p>
             </div>
         </a>
 
-        <a href="{{ route('armada') }}" class="card-hover group bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-3 hover:border-secondary">
-            <div class="flex items-center justify-between gap-2">
-                <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Armada</span>
-                <span class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center transition-colors duration-200 group-hover:bg-primary group-hover:text-on-primary">
-                    <i data-lucide="ship" class="w-4 h-4" aria-hidden="true"></i>
-                </span>
+        <a href="{{ route('armada') }}" class="card-hover group bg-white border border-slate-200/90 rounded-xl p-5 flex items-center gap-4 shadow-sm hover:border-ocean/50">
+            <div class="w-11 h-11 rounded-lg bg-sky-50 text-ocean flex items-center justify-center shrink-0 transition-colors group-hover:bg-ocean group-hover:text-white">
+                <i data-lucide="ship" class="w-5 h-5" aria-hidden="true"></i>
             </div>
             <div>
-                <p class="font-headline text-headline-lg text-primary tabular-nums">{{ $stats['totalArmada'] }}</p>
-                <p class="font-body text-body-sm text-on-surface-variant mt-0.5 tabular-nums">{{ $stats['armadaAktif'] }} beroperasi • {{ $stats['armadaDocking'] }} dok</p>
+                <p class="text-2xl font-bold text-slate-900 tabular-nums leading-none">{{ $stats['totalArmada'] }}</p>
+                <p class="text-xs font-semibold text-slate-500 mt-1 tabular-nums">{{ $stats['armadaAktif'] }} Beroperasi • {{ $stats['armadaDocking'] }} Dok</p>
             </div>
         </a>
     </div>
 </section>
 
 <!-- Latest Departure Schedules Section -->
-<section class="bg-surface border-y border-outline-variant py-12 lg:py-14">
-    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="bg-white border border-slate-200/90 rounded-xl shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-slate-200 flex flex-wrap items-end justify-between gap-4">
             <div>
-                <span class="font-label text-label-md text-secondary uppercase tracking-wider">Jadwal Terpadu</span>
-                <h2 class="font-headline text-headline-md text-on-surface mt-1">Jadwal Keberangkatan Terbaru</h2>
-                <p class="font-body text-body-md text-on-surface-variant mt-1">
-                    Pembaruan keberangkatan kapal penumpang dan penyeberangan dari Pelabuhan Kalianget dan kepulauan.
+                <span class="text-xs font-semibold text-ocean uppercase tracking-wider">Jadwal Terpadu</span>
+                <h2 class="text-xl font-bold text-slate-900 mt-0.5">Jadwal Keberangkatan Terbaru</h2>
+                <p class="text-sm text-slate-600 mt-1">
+                    Pembaruan real-time hari <span data-realtime-date class="font-semibold text-slate-900">{{ \Carbon\Carbon::now('Asia/Jakarta')->translatedFormat('l, d F Y') }}</span>
                 </p>
             </div>
-            <a href="{{ route('jadwal') }}" class="group inline-flex items-center gap-1.5 font-label text-label-lg text-secondary hover:text-primary transition-colors">
+            <a href="{{ route('jadwal') }}" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-ocean hover:text-navy transition-colors">
                 <span>Buka Jadwal Lengkap</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
             </a>
         </div>
 
-        <div class="bg-surface border border-outline-variant rounded-md overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead class="bg-surface-container border-b border-outline-variant">
-                        <tr>
-                            <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Berangkat</th>
-                            <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Pelabuhan Asal</th>
-                            <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Pelabuhan Tujuan</th>
-                            <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Nama Kapal</th>
-                            <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Hari Operasi</th>
-                            <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-outline-variant">
-                        @forelse($jadwals as $j)
-                            @php
-                                $status = $j->status ?? 'Beroperasi';
-                                $isOperating = in_array($status, ['Beroperasi', 'Terjadwal']);
-                                $badgeClass = match($status) {
-                                    'Beroperasi', 'Terjadwal' => 'bg-success-container text-on-success-container',
-                                    'Jadwal Berubah', 'Siaga Cuaca', 'Dalam Perbaikan' => 'bg-warning-container text-on-warning-container',
-                                    default => 'bg-danger-container text-on-danger-container',
-                                };
-                                $dotClass = match($status) {
-                                    'Beroperasi', 'Terjadwal' => 'bg-success',
-                                    'Jadwal Berubah', 'Siaga Cuaca', 'Dalam Perbaikan' => 'bg-warning',
-                                    default => 'bg-danger',
-                                };
-                            @endphp
-                            <tr class="hover:bg-background transition-colors duration-150">
-                                <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">
-                                    {{ substr($j->jam_keberangkatan, 0, 5) }} WIB
-                                </td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">
-                                    {{ $j->lintasan->pelabuhanAsal->nama_pelabuhan ?? ($j->lintasan->nama_lintasan ?? $j->rute) }}
-                                </td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">
-                                    {{ $j->lintasan->pelabuhanTujuan->nama_pelabuhan ?? '-' }}
-                                </td>
-                                <td class="px-4 py-3.5 font-body text-body-md text-on-surface font-semibold">
-                                    {{ $j->armada->nama_kapal ?? $j->nama_kapal }}
-                                </td>
-                                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">
-                                    {{ $j->hari_operasional ?? 'Reguler' }}
-                                </td>
-                                <td class="px-4 py-3.5 whitespace-nowrap">
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded {{ $badgeClass }} font-label text-label-md">
-                                        <span class="w-1.5 h-1.5 rounded-full {{ $dotClass }} {{ $isOperating ? 'animate-pulse' : '' }}" aria-hidden="true"></span>
-                                        <span>{{ $status }}</span>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-50 border-b border-slate-200">
+                    <tr>
+                        <th scope="col" class="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Berangkat</th>
+                        <th scope="col" class="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Asal</th>
+                        <th scope="col" class="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Tujuan</th>
+                        <th scope="col" class="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Armada Kapal</th>
+                        <th scope="col" class="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Hari Operasi</th>
+                        <th scope="col" class="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200/80 text-sm">
+                    @forelse($jadwals as $j)
+                        @php
+                            $status = $j->status ?? 'Beroperasi';
+                            $isOperating = in_array($status, ['Beroperasi', 'Terjadwal']);
+                            $badgeClass = match($status) {
+                                'Beroperasi', 'Terjadwal' => 'bg-success-container text-on-success-container',
+                                'Jadwal Berubah', 'Siaga Cuaca', 'Dalam Perbaikan' => 'bg-warning-container text-on-warning-container',
+                                default => 'bg-danger-container text-on-danger-container',
+                            };
+                            $dotClass = match($status) {
+                                'Beroperasi', 'Terjadwal' => 'bg-success',
+                                'Jadwal Berubah', 'Siaga Cuaca', 'Dalam Perbaikan' => 'bg-warning',
+                                default => 'bg-danger',
+                            };
+                        @endphp
+                        <tr class="hover:bg-slate-50/80 transition-colors">
+                            <td class="px-5 py-3.5 font-semibold text-slate-900 tabular-nums whitespace-nowrap">
+                                {{ substr($j->jam_keberangkatan, 0, 5) }} WIB
+                            </td>
+                            <td class="px-5 py-3.5 text-slate-700">
+                                {{ $j->lintasan->pelabuhanAsal->nama_pelabuhan ?? ($j->lintasan->nama_lintasan ?? $j->rute) }}
+                            </td>
+                            <td class="px-5 py-3.5 text-slate-700">
+                                {{ $j->lintasan->pelabuhanTujuan->nama_pelabuhan ?? '-' }}
+                            </td>
+                            <td class="px-5 py-3.5 font-semibold text-slate-900">
+                                {{ $j->armada->nama_kapal ?? $j->nama_kapal }}
+                            </td>
+                            <td class="px-5 py-3.5 text-slate-600">
+                                <span class="font-medium text-slate-800">{{ $j->hari_operasional ?? 'Reguler' }}</span>
+                                @if($j->keberangkatan_berikutnya)
+                                    @php $isToday = $j->keberangkatan_berikutnya->isToday(); @endphp
+                                    <span class="block text-xs tabular-nums mt-0.5 {{ $isToday ? 'text-ocean font-semibold' : 'text-slate-500' }}">
+                                        {{ $isToday ? 'Hari ini, ' : 'Berikutnya: ' }}{{ $j->keberangkatan_berikutnya->translatedFormat('d M Y') }}
                                     </span>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="px-4 py-8 text-center font-body text-body-md text-on-surface-variant">
-                                    Belum ada jadwal keberangkatan yang tercatat saat ini.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+                                @endif
+                            </td>
+                            <td class="px-5 py-3.5 whitespace-nowrap">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full {{ $badgeClass }} text-xs font-semibold">
+                                    <span class="w-1.5 h-1.5 rounded-full {{ $dotClass }} {{ $isOperating ? 'animate-pulse' : '' }}" aria-hidden="true"></span>
+                                    <span>{{ $status }}</span>
+                                </span>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="px-5 py-8 text-center text-slate-500">
+                                Belum ada jadwal keberangkatan yang tercatat saat ini.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
     </div>
 </section>
 
 <!-- Islands Directory Strip -->
 @if($wilayahs->count() > 0)
-<section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-14">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
     <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-            <span class="font-label text-label-md text-secondary uppercase tracking-wider">Cakupan Kepulauan</span>
-            <h2 class="font-headline text-headline-md text-on-surface mt-1">Wilayah Kepulauan Layanan</h2>
-            <p class="font-body text-body-md text-on-surface-variant mt-1">
-                Pilih wilayah kepulauan untuk melihat daftar pelabuhan, rute lintasan, dan armada yang melayani.
-            </p>
+            <span class="text-xs font-semibold text-ocean uppercase tracking-wider">Cakupan Kepulauan</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">Wilayah Kepulauan Layanan</h2>
         </div>
-        <a href="{{ route('wilayah') }}" class="group inline-flex items-center gap-1.5 font-label text-label-lg text-secondary hover:text-primary transition-colors">
+        <a href="{{ route('wilayah') }}" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-ocean hover:text-navy transition-colors">
             <span>Semua Wilayah</span>
             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
         </a>
@@ -237,80 +226,70 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
         @foreach($wilayahs->take(4) as $w)
-            <a href="{{ route('wilayah.show', $w->slug) }}" class="card-hover group bg-surface border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4 hover:border-secondary">
+            <a href="{{ route('wilayah.show', $w->slug) }}" class="card-hover group bg-white border border-slate-200/90 rounded-xl p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-ocean/50">
                 <div class="flex flex-col gap-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-md tabular-nums">
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-ocean text-xs font-semibold tabular-nums">
                             {{ $w->pelabahans_count }} Pelabuhan
                         </span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-on-surface-variant transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-secondary" aria-hidden="true"></i>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ocean" aria-hidden="true"></i>
                     </div>
-                    <h3 class="font-title text-title-md text-on-surface">{{ $w->nama_wilayah }}</h3>
-                    <p class="font-body text-body-sm text-on-surface-variant">
-                        {{ Str::limit($w->deskripsi ?? 'Wilayah kepulauan dengan simpul transportasi laut terpadu.', 85) }}
+                    <h3 class="text-base font-bold text-slate-900">{{ $w->nama_wilayah }}</h3>
+                    <p class="text-sm text-slate-600 line-clamp-2">
+                        {{ $w->deskripsi ?? 'Wilayah kepulauan dengan simpul transportasi laut terpadu.' }}
                     </p>
                 </div>
-                <span class="font-label text-label-md text-secondary">Lihat Rute &amp; Jadwal →</span>
+                <span class="text-xs font-semibold text-ocean group-hover:text-navy">Lihat Rute &amp; Jadwal →</span>
             </a>
         @endforeach
     </div>
 </section>
 @endif
 
-<!-- Featured Ports & Ship Fleet -->
-<section id="pelabuhan" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-6 lg:py-8">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+<!-- Featured Ports & Ship Fleet (Horizontal Split Cards) -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         @php
             $featuredPelabuhan = $pelabahans->first();
             $featuredArmada = $armadas->first();
         @endphp
 
-        <!-- Featured Port Card -->
-        <article class="card-hover group bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col">
-            <div class="overflow-hidden h-56">
-                <img src="{{ asset('images/kapal-1.jpg') }}" alt="Dermaga dan terminal penumpang Pelabuhan Kabupaten Sumenep"
-                     class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+        <article class="card-hover group bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-sm grid grid-cols-1 sm:grid-cols-5">
+            <div class="sm:col-span-2 h-48 sm:h-full overflow-hidden">
+                <img src="{{ asset('images/kapal-1.jpg') }}" alt="Pelabuhan Kabupaten Sumenep"
+                     class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
             </div>
-            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div class="flex flex-col gap-2">
-                    <span class="font-label text-label-md text-secondary uppercase tracking-wider">Pelabuhan Utama</span>
-                    <h3 class="font-headline text-headline-md text-on-surface">
-                        {{ $featuredPelabuhan->nama_pelabuhan ?? 'Pelabuhan Kalianget' }}
-                    </h3>
-                    <p class="font-body text-body-md text-on-surface-variant">
-                        {{ $featuredPelabuhan->deskripsi ?? 'Simpul transportasi laut utama di daratan Kabupaten Sumenep yang melayani penyeberangan reguler dan perintis menuju kepulauan.' }}
+            <div class="sm:col-span-3 p-6 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-1.5">
+                    <span class="text-xs font-semibold text-ocean uppercase tracking-wider">Pelabuhan Utama</span>
+                    <h3 class="text-lg font-bold text-slate-900">{{ $featuredPelabuhan->nama_pelabuhan ?? 'Pelabuhan Kalianget' }}</h3>
+                    <p class="text-sm text-slate-600 line-clamp-3">
+                        {{ $featuredPelabuhan->deskripsi ?? 'Simpul transportasi laut utama di daratan Kabupaten Sumenep yang melayani penyeberangan reguler dan perintis.' }}
                     </p>
                 </div>
-                <div class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-body text-body-sm text-on-surface-variant">
-                        {{ $featuredPelabuhan->lokasi ?? 'Kabupaten Sumenep' }} • {{ $stats['totalLintasan'] }} Rute
-                    </span>
-                    <a href="{{ route('pelabuhan') }}" class="font-label text-label-lg text-secondary hover:text-primary">Lihat Pelabuhan →</a>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                    <span class="text-slate-500 truncate">{{ $featuredPelabuhan->lokasi ?? 'Kabupaten Sumenep' }}</span>
+                    <a href="{{ route('pelabuhan') }}" class="shrink-0 font-semibold text-ocean hover:text-navy">Lihat Pelabuhan →</a>
                 </div>
             </div>
         </article>
 
-        <!-- Featured Fleet Card -->
-        <article id="armada" class="card-hover group bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col">
-            <div class="overflow-hidden h-56">
-                <img src="{{ asset('images/kapal-2.jpeg') }}" alt="Kapal penyeberangan penumpang beroperasi di perairan kepulauan Sumenep"
-                     class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+        <article class="card-hover group bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-sm grid grid-cols-1 sm:grid-cols-5">
+            <div class="sm:col-span-2 h-48 sm:h-full overflow-hidden">
+                <img src="{{ asset('images/kapal-2.jpeg') }}" alt="Armada Kapal Sumenep"
+                     class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
             </div>
-            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div class="flex flex-col gap-2">
-                    <span class="font-label text-label-md text-secondary uppercase tracking-wider">Armada Penumpang</span>
-                    <h3 class="font-headline text-headline-md text-on-surface text-balance">
-                        {{ $featuredArmada->nama_kapal ?? 'KMP Dharma Bahari Sumekar III' }}
-                    </h3>
-                    <p class="font-body text-body-md text-on-surface-variant">
-                        {{ $featuredArmada->keterangan ?? 'Kapal penyeberangan penumpang dan kendaraan yang melayani rute reguler dan perintis di perairan kepulauan Kabupaten Sumenep.' }}
+            <div class="sm:col-span-3 p-6 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-1.5">
+                    <span class="text-xs font-semibold text-ocean uppercase tracking-wider">Armada Penumpang</span>
+                    <h3 class="text-lg font-bold text-slate-900">{{ $featuredArmada->nama_kapal ?? 'KMP Dharma Kartika' }}</h3>
+                    <p class="text-sm text-slate-600 line-clamp-3">
+                        {{ $featuredArmada->keterangan ?? 'Kapal penyeberangan penumpang dan kendaraan yang melayani rute reguler dan perintis di kepulauan Sumenep.' }}
                     </p>
                 </div>
-                <div class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-body text-body-sm text-on-surface-variant">
-                        Operator: {{ $featuredArmada->operator_pemilik ?? 'Operator Maritim' }} • {{ $featuredArmada->status ?? 'Beroperasi' }}
-                    </span>
-                    <a href="{{ route('armada') }}" class="font-label text-label-lg text-secondary hover:text-primary">Lihat Armada Kapal →</a>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                    <span class="text-slate-500 truncate">{{ $featuredArmada->operator_pemilik ?? 'Operator Maritim' }}</span>
+                    <a href="{{ route('armada') }}" class="shrink-0 font-semibold text-ocean hover:text-navy">Lihat Armada →</a>
                 </div>
             </div>
         </article>
@@ -318,45 +297,45 @@
 </section>
 
 <!-- Official Announcements Section -->
-<section id="pengumuman" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-12 pb-16">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
-        <div>
-            <span class="font-label text-label-md text-secondary uppercase tracking-wider">Informasi Publik</span>
-            <h2 class="font-headline text-headline-md text-on-surface mt-1">Pengumuman Resmi</h2>
-            <p class="font-body text-body-md text-on-surface-variant mt-1">
-                Pemberitahuan penyesuaian jadwal, informasi cuaca maritim, dan pemeliharaan dermaga.
-            </p>
-        </div>
-        <a href="{{ route('pengumuman') }}" class="group inline-flex items-center gap-1.5 font-label text-label-lg text-secondary hover:text-primary transition-colors">
-            <span>Semua Pengumuman</span>
-            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
-        </a>
-    </div>
-
-    <div class="bg-surface border border-outline-variant rounded-md divide-y divide-outline-variant">
-        @forelse($pengumumans as $item)
-            <article class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-background/60 transition-colors duration-150">
-                <div class="flex flex-col gap-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-md">
-                            {{ $item->kategori ?? 'Operasional' }}
-                        </span>
-                        <time class="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                            {{ \Carbon\Carbon::parse($item->tanggal ?? $item->created_at)->translatedFormat('d F Y') }}
-                        </time>
-                    </div>
-                    <h3 class="font-title text-title-md text-on-surface">{{ $item->judul }}</h3>
-                    <p class="font-body text-body-sm text-on-surface-variant max-w-3xl">
-                        {{ Str::limit(strip_tags($item->isi), 180) }}
-                    </p>
-                </div>
-                <a href="{{ route('pengumuman') }}" class="shrink-0 font-label text-label-lg text-secondary hover:text-primary">Baca Selengkapnya →</a>
-            </article>
-        @empty
-            <div class="p-8 text-center font-body text-body-md text-on-surface-variant">
-                Belum ada pengumuman terbaru saat ini.
+<section id="pengumuman" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="bg-white border border-slate-200/90 rounded-xl shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-slate-200 flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <span class="text-xs font-semibold text-ocean uppercase tracking-wider">Informasi Publik</span>
+                <h2 class="text-xl font-bold text-slate-900 mt-0.5">Pengumuman Resmi</h2>
             </div>
-        @endforelse
+            <a href="{{ route('pengumuman') }}" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-ocean hover:text-navy transition-colors">
+                <span>Semua Pengumuman</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="divide-y divide-slate-200/80">
+            @forelse($pengumumans as $item)
+                <article class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+                    <div class="flex flex-col gap-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-ocean text-xs font-semibold">
+                                {{ $item->kategori ?? 'Operasional' }}
+                            </span>
+                            <time class="text-xs text-slate-500 tabular-nums">
+                                {{ \Carbon\Carbon::parse($item->tanggal ?? $item->created_at)->translatedFormat('d F Y') }}
+                            </time>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">{{ $item->judul }}</h3>
+                        <p class="text-sm text-slate-600 max-w-3xl">
+                            {{ Str::limit(strip_tags($item->isi), 160) }}
+                        </p>
+                    </div>
+                    <a href="{{ route('pengumuman') }}" class="shrink-0 text-sm font-semibold text-ocean hover:text-navy">Baca Selengkapnya →</a>
+                </article>
+            @empty
+                <div class="p-6 flex items-center gap-3 text-sm text-slate-500">
+                    <i data-lucide="megaphone" class="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true"></i>
+                    <span>Belum ada pengumuman terbaru yang diterbitkan saat ini.</span>
+                </div>
+            @endforelse
+        </div>
     </div>
 </section>
 

@@ -323,6 +323,10 @@
             </div>
 
             <div class="flex items-center gap-3">
+                <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-background text-on-surface-variant font-mono text-mono-sm tabular-nums">
+                    <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-secondary" aria-hidden="true"></i>
+                    <span data-realtime-clock>{{ \Carbon\Carbon::now('Asia/Jakarta')->translatedFormat('l, d F Y • H:i:s') }} WIB</span>
+                </span>
                 <a href="{{ route('admin.status-operasional.index') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
                     <i data-lucide="activity" class="w-3.5 h-3.5 text-secondary" aria-hidden="true"></i>
                     <span>Status Cepat</span>
@@ -384,6 +388,30 @@
     }
     if (toggleBtn) toggleBtn.addEventListener('click', toggleAdminSidebar);
     if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', toggleAdminSidebar);
+
+    function updateAdminRealtimeClock() {
+        const now = new Date();
+        const dateFmt = new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            weekday: 'long',
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+        }).format(now);
+        const timeFmt = new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        }).format(now).replace(/\./g, ':');
+
+        document.querySelectorAll('[data-realtime-clock]').forEach((el) => {
+            el.textContent = `${dateFmt} • ${timeFmt} WIB`;
+        });
+    }
+    updateAdminRealtimeClock();
+    setInterval(updateAdminRealtimeClock, 1000);
 </script>
 @stack('scripts')
 </body>
