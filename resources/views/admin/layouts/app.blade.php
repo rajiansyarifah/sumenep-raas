@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Dasbor Administrasi') — Disperkimhub Kabupaten Sumenep</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#12304A',
+                        'on-primary': '#FFFFFF',
+                        'primary-container': '#E9F1FF',
+                        'on-primary-container': '#12304A',
+                        'secondary': '#256D9B',
+                        'on-secondary': '#FFFFFF',
+                        'secondary-container': '#E6F2FF',
+                        'on-secondary-container': '#003450',
+                        'accent': '#3B82B6',
+                        'background': '#F5F7FA',
+                        'on-background': '#1E293B',
+                        'surface': '#FFFFFF',
+                        'on-surface': '#1E293B',
+                        'surface-container': '#F1F5F9',
+                        'on-surface-variant': '#475569',
+                        'outline': '#CBD5E1',
+                        'outline-variant': '#E2E8F0',
+                        'success': '#15803D',
+                        'on-success': '#FFFFFF',
+                        'success-container': '#DCFCE7',
+                        'on-success-container': '#14532D',
+                        'warning': '#D97706',
+                        'on-warning': '#000000',
+                        'warning-container': '#FEF3C7',
+                        'on-warning-container': '#78350F',
+                        'danger': '#DC2626',
+                        'on-danger': '#FFFFFF',
+                        'danger-container': '#FEE2E2',
+                        'on-danger-container': '#7F1D1D',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '6px',
+                        'md': '8px',
+                        'lg': '12px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '48px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'body': ['"Open Sans"', 'sans-serif'],
+                        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'mono': ['"Fira Code"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+                        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+                        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Open+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+
+    <!-- Stitch Design System Component Layer for Admin CRUD Views -->
+    <style>
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .topbar h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1E293B;
+            line-height: 1.3;
+        }
+        .topbar p {
+            font-size: 14px;
+            color: #475569;
+            margin-top: 2px;
+        }
+        .content-card, .card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .content-header, .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #FFFFFF;
+        }
+        .content-header h2, .card-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1E293B;
+            margin: 0;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .table-wrapper, .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+        .table-wrapper table, .table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+        .table-wrapper th, .table th {
+            background: #F1F5F9;
+            color: #475569;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.25px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .table-wrapper td, .table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #E2E8F0;
+            color: #1E293B;
+            vertical-align: middle;
+        }
+        .table-wrapper tbody tr:hover, .table tbody tr:hover {
+            background: #F5F7FA;
+        }
+        .btn, .btn-primary, .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 120ms ease-out, color 120ms ease-out;
+        }
+        .btn-primary {
+            background: #12304A;
+            color: #FFFFFF;
+            border: 1px solid #12304A;
+        }
+        .btn-primary:hover {
+            background: #256D9B;
+            border-color: #256D9B;
+        }
+        .btn-secondary {
+            background: #FFFFFF;
+            color: #1E293B;
+            border: 1px solid #CBD5E1;
+        }
+        .btn-secondary:hover {
+            background: #F1F5F9;
+        }
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .btn-action-edit {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #1E293B;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .btn-action-edit:hover {
+            background: #F1F5F9;
+        }
+        .btn-action-delete {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #DC2626;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-action-delete:hover {
+            background: #FEE2E2;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-success { background: #DCFCE7; color: #14532D; }
+        .badge-warning { background: #FEF3C7; color: #78350F; }
+        .badge-danger { background: #FEE2E2; color: #7F1D1D; }
+        .badge-info { background: #E6F2FF; color: #003450; }
+        .badge-secondary { background: #F1F5F9; color: #475569; }
+        .form-group { margin-bottom: 16px; }
+        .form-label, .form-group label {
+            display: block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1E293B;
+            margin-bottom: 6px;
+        }
+        .form-control, .form-group input[type="text"], .form-group input[type="email"], .form-group input[type="password"], .form-group input[type="number"], .form-group input[type="time"], .form-group input[type="date"], .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            background: #FFFFFF;
+            color: #1E293B;
+            font-size: 14px;
+        }
+        .form-control:focus, .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #256D9B;
+            box-shadow: 0 0 0 1px #256D9B;
+        }
+        @keyframes adminFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        main > * {
+            animation: adminFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        #admin-sidebar nav a {
+            transition: transform 0.18s ease-out, background-color 0.15s ease, color 0.15s ease;
+        }
+        #admin-sidebar nav a:hover {
+            transform: translateX(3px);
+        }
+        .content-card, .card {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+    </style>
+    @stack('styles')
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+<div class="min-h-screen flex">
+
+    @include('admin.layouts.sidebar')
+
+    <!-- Main Admin Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- Topbar -->
+        <header class="sticky top-0 z-20 h-16 bg-surface border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <button id="sidebar-toggle-btn" type="button" aria-label="Buka navigasi admin" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container">
+                    <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+                <nav aria-label="Breadcrumb" class="font-body text-body-sm text-on-surface-variant">
+                    <span>Dasbor</span> <span aria-hidden="true">/</span> <span class="text-on-surface font-semibold">@yield('title', 'Ringkasan Operasional')</span>
+                </nav>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="{{ route('admin.status-operasional.index') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+                    <i data-lucide="activity" class="w-3.5 h-3.5 text-secondary" aria-hidden="true"></i>
+                    <span>Status Cepat</span>
+                </a>
+                <div class="hidden sm:flex flex-col items-end">
+                    <span class="font-label text-label-md text-on-surface">{{ auth('admin')->user()->name ?? 'Operator Bidang Pelayaran' }}</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Disperkimhub Sumenep</span>
+                </div>
+                <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">
+                    {{ strtoupper(substr(auth('admin')->user()->name ?? 'AD', 0, 2)) }}
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Content -->
+        <main class="flex-1 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+            @if(session('success'))
+                <div class="p-4 rounded bg-success-container text-on-success-container font-body text-body-md flex items-center gap-2 border border-success/20">
+                    <i data-lucide="check-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                    <span>{{ session('success') }}</span>
+                </div>
+            @endif
+
+            @if(session('error'))
+                <div class="p-4 rounded bg-danger-container text-on-danger-container font-body text-body-md flex items-center gap-2 border border-danger/20">
+                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                    <span>{{ session('error') }}</span>
+                </div>
+            @endif
+
+            @if($errors->any())
+                <div class="p-4 rounded bg-danger-container text-on-danger-container font-body text-body-md border border-danger/20">
+                    <strong class="font-label text-label-lg block mb-1">Terdapat kesalahan input:</strong>
+                    <ul class="list-disc pl-5 text-body-sm">
+                        @foreach($errors->all() as $err)
+                            <li>{{ $err }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            @yield('content')
+        </main>
+    </div>
+
+</div>
+
+<script>
+    const sidebar = document.getElementById('admin-sidebar');
+    const toggleBtn = document.getElementById('sidebar-toggle-btn');
+    const closeSidebarBtn = document.getElementById('sidebar-close-btn');
+    function toggleAdminSidebar() {
+        if (!sidebar) return;
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('fixed');
+        sidebar.classList.toggle('inset-y-0');
+        sidebar.classList.toggle('left-0');
+        sidebar.classList.toggle('z-40');
+    }
+    if (toggleBtn) toggleBtn.addEventListener('click', toggleAdminSidebar);
+    if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', toggleAdminSidebar);
+</script>
+@stack('scripts')
+</body>
+</html>

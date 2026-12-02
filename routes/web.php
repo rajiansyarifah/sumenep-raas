@@ -1,25 +1,19 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 
 // ==========================================
-// MODELS
-// ==========================================
-
-use App\Models\JadwalKapal;
-use App\Models\Armada;
-use App\Models\Informasi;
-use App\Models\Pengumuman;
-
-
-// ==========================================
 // CONTROLLERS
 // ==========================================
 
+use App\Http\Controllers\PublicController;
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\JadwalKapalController;
+use App\Http\Controllers\WilayahController;
+use App\Http\Controllers\PelabuhanController;
+use App\Http\Controllers\LintasanController;
 use App\Http\Controllers\ArmadaController;
+use App\Http\Controllers\JadwalKapalController;
+use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\InformasiController;
 use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\PesanMasukController;
@@ -30,50 +24,34 @@ use App\Http\Controllers\PesanMasukController;
 // ==========================================
 
 // BERANDA
-Route::get('/', function () {
-    return view('beranda');
-})->name('beranda');
+Route::get('/', [PublicController::class, 'beranda'])->name('beranda');
 
+// WILAYAH KEPULAUAN
+Route::get('/wilayah', [PublicController::class, 'wilayah'])->name('wilayah');
+Route::get('/wilayah/{slug}', [PublicController::class, 'detailWilayah'])->name('wilayah.show');
+
+// INFORMASI PELABUHAN
+Route::get('/pelabuhan', [PublicController::class, 'pelabuhan'])->name('pelabuhan');
+
+// INFORMASI LINTASAN / RUTE
+Route::get('/lintasan', [PublicController::class, 'lintasan'])->name('lintasan');
 
 // JADWAL KAPAL
-Route::get('/jadwal', function () {
-    $jadwals = JadwalKapal::latest()->get();
+Route::get('/jadwal', [PublicController::class, 'jadwal'])->name('jadwal');
 
-    return view('jadwal', compact('jadwals'));
-})->name('jadwal');
+// ARMADA KAPAL
+Route::get('/armada', [PublicController::class, 'armada'])->name('armada');
 
+// INFORMASI PANDUAN & FASILITAS
+Route::get('/informasi', [PublicController::class, 'informasi'])->name('informasi');
 
-// ARMADA
-Route::get('/armada', function () {
-    $armadas = Armada::latest()->get();
+// PENGUMUMAN MARITIM & BMKG
+Route::get('/pengumuman', [PublicController::class, 'pengumuman'])->name('pengumuman');
 
-    return view('armada', compact('armadas'));
-})->name('armada');
+// KONTAK RESMI INSTANSI
+Route::get('/kontak', [PublicController::class, 'kontak'])->name('kontak');
 
-
-// INFORMASI
-Route::get('/informasi', function () {
-    $informasis = Informasi::latest()->get();
-
-    return view('informasi', compact('informasis'));
-})->name('informasi');
-
-
-// PENGUMUMAN
-Route::get('/pengumuman', function () {
-    $pengumumans = Pengumuman::latest()->get();
-
-    return view('pengumuman', compact('pengumumans'));
-})->name('pengumuman');
-
-
-// KONTAK
-Route::get('/kontak', function () {
-    return view('kontak');
-})->name('kontak');
-
-
-// FORM PESAN MASUK PUBLIK
+// FORM PESAN MASUK DARI PUBLIK
 Route::post('/pesan-masuk', [PesanMasukController::class, 'store'])
     ->name('pesan-masuk.store');
 
@@ -104,34 +82,50 @@ Route::middleware('auth:admin')
     ->name('admin.')
     ->group(function () {
 
-        // DASHBOARD
+        // DASHBOARD DENGAN GRAFIK TABLER
         Route::get('/dashboard', [AdminController::class, 'dashboard'])
             ->name('dashboard');
 
+        // MANAJEMEN WILAYAH KEPULAUAN
+        Route::resource('/wilayah', WilayahController::class);
 
-        // JADWAL KAPAL
-        Route::resource('/jadwal-kapal', JadwalKapalController::class);
+        // MANAJEMEN PELABUHAN
+        Route::resource('/pelabuhan', PelabuhanController::class);
 
+        // MANAJEMEN LINTASAN / RUTE
+        Route::resource('/lintasan', LintasanController::class);
 
-        // ARMADA
+        // MANAJEMEN ARMADA
         Route::resource('/armada', ArmadaController::class);
 
+        // MANAJEMEN JADWAL KAPAL
+        Route::resource('/jadwal-kapal', JadwalKapalController::class);
+
+        // MANAJEMEN STATUS OPERASIONAL
+        Route::get('/status-operasional', [AdminController::class, 'statusOperasional'])
+            ->name('status-operasional.index');
+
+        Route::post('/status-operasional/update-armada/{id}', [AdminController::class, 'updateStatusArmada'])
+            ->name('status-operasional.updateArmada');
+
+        Route::post('/status-operasional/update-jadwal/{id}', [AdminController::class, 'updateStatusJadwal'])
+            ->name('status-operasional.updateJadwal');
+
+        // MANAJEMEN PENGGUNA ADMIN
+        Route::resource('/users', AdminUserController::class);
 
         // INFORMASI
         Route::resource('/informasi', InformasiController::class);
 
-
         // PENGUMUMAN
         Route::resource('/pengumuman', PengumumanController::class);
 
-
-        // PESAN MASUK ADMIN
+        // PESAN MASUK
         Route::get('/pesan-masuk', [PesanMasukController::class, 'index'])
             ->name('pesan-masuk.index');
 
         Route::delete('/pesan-masuk/{id}', [PesanMasukController::class, 'destroy'])
             ->name('pesan-masuk.destroy');
-
 
         // LOGOUT
         Route::post('/logout', [AdminController::class, 'logout'])

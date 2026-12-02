@@ -1,566 +1,244 @@
+@extends('admin.layouts.app')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin | LINTAS RAAS</title>
+@section('title', 'Ringkasan Operasional')
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+@section('content')
 
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #f4f6f9;
-            color: #1e293b;
-        }
-
-        /* SIDEBAR */
-        .sidebar {
-            width: 260px;
-            height: 100vh;
-            position: fixed;
-            top: 0;
-            left: 0;
-            background: #102c4e;
-            color: white;
-            padding: 25px 18px;
-            display: flex;
-            flex-direction: column;
-            z-index: 100;
-        }
-
-        .brand {
-            padding: 5px 12px 25px;
-            border-bottom: 1px solid rgba(255,255,255,.15);
-            margin-bottom: 25px;
-        }
-
-        .brand h2 { font-size: 20px; font-weight: 800; letter-spacing: .5px; }
-        .brand p { font-size: 11px; color: #a9bfd6; margin-top: 7px; letter-spacing: 1px; }
-
-        .sidebar-title {
-            font-size: 11px;
-            color: #91a9c2;
-            font-weight: 700;
-            padding: 0 12px;
-            margin-bottom: 12px;
-            letter-spacing: 1px;
-        }
-
-        .sidebar-menu { display: flex; flex-direction: column; gap: 7px; }
-
-        .sidebar-menu a {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 13px 15px;
-            color: #cbd5e1;
-            text-decoration: none;
-            border-radius: 9px;
-            font-size: 14px;
-            font-weight: 500;
-            transition: .2s;
-        }
-
-        .sidebar-menu a:hover,
-        .sidebar-menu a.active {
-            background: #24466d;
-            color: #fff;
-        }
-
-        .menu-icon { width: 22px; text-align: center; font-size: 17px; }
-
-        .sidebar-bottom {
-            margin-top: auto;
-            border-top: 1px solid rgba(255,255,255,.15);
-            padding-top: 18px;
-        }
-
-        .logout-btn {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 13px 15px;
-            border: none;
-            border-radius: 9px;
-            background: transparent;
-            color: #fca5a5;
-            cursor: pointer;
-            font-size: 14px;
-            font-family: inherit;
-            text-align: left;
-        }
-
-        .logout-btn:hover { background: #7f1d1d; color: white; }
-
-        /* MAIN */
-        .main-content {
-            margin-left: 260px;
-            padding: 30px;
-            min-height: 100vh;
-        }
-
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 28px;
-        }
-
-        .topbar h1 { font-size: 24px; color: #102c4e; font-weight: 800; }
-        .topbar p { color: #64748b; font-size: 13px; margin-top: 7px; }
-
-        /* DROPDOWN ADMIN */
-        .admin-dropdown { position: relative; }
-
-        .admin-label {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: white;
-            padding: 9px 14px;
-            border: 1px solid #e8edf3;
-            border-radius: 9px;
-            font-size: 13px;
-            color: #102c4e;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: inherit;
-            box-shadow: 0 2px 10px rgba(0,0,0,.04);
-            transition: .2s;
-        }
-
-        .admin-label:hover { background: #f8fafc; }
-
-        .admin-avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: #102c4e;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            font-weight: 800;
-            flex-shrink: 0;
-        }
-
-        .dropdown-arrow { font-size: 12px; transition: .2s; }
-        .admin-label.active .dropdown-arrow { transform: rotate(180deg); }
-
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            top: 53px;
-            right: 0;
-            width: 230px;
-            background: white;
-            border: 1px solid #e8edf3;
-            border-radius: 12px;
-            box-shadow: 0 8px 25px rgba(0,0,0,.12);
-            padding: 9px;
-            z-index: 999;
-        }
-
-        .dropdown-menu.show {
-            display: block;
-            animation: dropdownShow .2s ease;
-        }
-
-        @keyframes dropdownShow {
-            from { opacity: 0; transform: translateY(-7px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .dropdown-header {
-            padding: 12px;
-            border-bottom: 1px solid #edf0f4;
-            margin-bottom: 7px;
-        }
-
-        .dropdown-header strong {
-            display: block;
-            color: #102c4e;
-            font-size: 13px;
-        }
-
-        .dropdown-header small {
-            display: block;
-            color: #64748b;
-            font-size: 11px;
-            margin-top: 5px;
-        }
-
-        .dropdown-item {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            width: 100%;
-            padding: 11px 12px;
-            border: none;
-            background: white;
-            color: #334155;
-            text-decoration: none;
-            font-size: 13px;
-            border-radius: 8px;
-            text-align: left;
-            font-family: inherit;
-        }
-
-        .dropdown-item:hover { background: #f1f5f9; }
-        .dropdown-divider { border-top: 1px solid #edf0f4; margin: 7px 0; }
-        .dropdown-logout { width: 100%; cursor: pointer; color: #dc2626; }
-        .dropdown-logout:hover { background: #fef2f2; }
-
-        /* WELCOME */
-        .welcome-card {
-            background: linear-gradient(120deg, #102c4e, #24527c);
-            padding: 30px;
-            border-radius: 12px;
-            color: white;
-            margin-bottom: 25px;
-        }
-
-        .welcome-card h2 { font-size: 21px; margin-bottom: 10px; }
-        .welcome-card p { color: #d4e2f0; font-size: 13px; line-height: 1.7; }
-
-        /* STATISTIK */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-bottom: 25px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            border: 1px solid #e8edf3;
-            box-shadow: 0 2px 10px rgba(0,0,0,.03);
-        }
-
-        .stat-card .icon { font-size: 24px; margin-bottom: 14px; }
-        .stat-card h3 { font-size: 27px; color: #102c4e; margin-bottom: 6px; }
-        .stat-card p { font-size: 13px; color: #64748b; }
-
-        /* TABEL */
-        .content-card {
-            background: white;
-            border-radius: 12px;
-            padding: 24px;
-            border: 1px solid #e8edf3;
-            box-shadow: 0 2px 10px rgba(0,0,0,.03);
-        }
-
-        .content-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .content-header h2 { font-size: 17px; color: #102c4e; }
-
-        .content-header a {
-            color: #24527c;
-            font-size: 12px;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .table-wrapper { width: 100%; overflow-x: auto; }
-
-        table { width: 100%; border-collapse: collapse; min-width: 550px; }
-
-        th, td {
-            padding: 14px 12px;
-            text-align: left;
-            border-bottom: 1px solid #edf1f5;
-            font-size: 12px;
-        }
-
-        th { color: #64748b; background: #f8fafc; font-weight: 700; }
-        td { color: #334155; }
-        .empty-data { text-align: center; color: #94a3b8; padding: 30px; }
-
-        @media(max-width: 900px) {
-            .sidebar { width: 220px; }
-            .main-content { margin-left: 220px; padding: 22px; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media(max-width: 600px) {
-            .sidebar { width: 100%; height: auto; position: relative; }
-            .main-content { margin-left: 0; padding: 18px; }
-            .stats-grid { grid-template-columns: 1fr; }
-            .topbar { align-items: flex-start; flex-direction: column; gap: 15px; }
-            .admin-dropdown { align-self: flex-end; }
-        }
-    </style>
-</head>
-
-<body>
-
-@php
-    // Mengambil admin yang sedang login melalui guard admin
-    $adminLogin = auth('admin')->user();
-
-    // Mengambil data statistik
-    $totalJadwal = \App\Models\JadwalKapal::count();
-    $totalArmada = \App\Models\Armada::count();
-    $totalInformasi = \App\Models\Informasi::count();
-    $totalPengumuman = \App\Models\Pengumuman::count();
-    $totalPesan = \App\Models\PesanMasuk::count();
-
-    $pesanTerbaru = \App\Models\PesanMasuk::latest()->take(5)->get();
-
-    // Nama dan username admin
-    $namaAdmin = $adminLogin ? $adminLogin->name : 'Administrator';
-    $usernameAdmin = $adminLogin ? $adminLogin->username : 'admin';
-    $inisialAdmin = strtoupper(substr($namaAdmin, 0, 1));
-@endphp
-
-<!-- SIDEBAR -->
-<aside class="sidebar">
-
-    <div class="brand">
-        <h2>🚢 LINTAS RAAS</h2>
-        <p>SISTEM INFORMASI PELAYARAN</p>
+<!-- Page Heading + Primary Action -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+        <h1 class="font-headline text-headline-lg text-on-surface">Ringkasan Sistem Transportasi Laut</h1>
+        <p class="font-body text-body-md text-on-surface-variant mt-1">
+            Pantau data master pelabuhan, armada kapal, dan kelola jadwal keberangkatan operasional.
+        </p>
     </div>
-
-    <div class="sidebar-title">ADMINISTRATOR PANEL</div>
-
-    <nav class="sidebar-menu">
-
-        <a href="{{ route('admin.dashboard') }}"
-           class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-            <span class="menu-icon">🏠</span>
-            <span>Dashboard</span>
+    <div class="flex flex-wrap items-center gap-2">
+        <a href="{{ route('admin.armada.create') }}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-outline bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+            <i data-lucide="ship" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Tambah Armada</span>
         </a>
-
-        <a href="{{ route('admin.jadwal-kapal.index') }}"
-           class="{{ request()->routeIs('admin.jadwal-kapal.*') ? 'active' : '' }}">
-            <span class="menu-icon">📅</span>
-            <span>Jadwal Kapal</span>
+        <a href="{{ route('admin.jadwal-kapal.create') }}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Tambah Jadwal</span>
         </a>
-
-        <a href="{{ route('admin.armada.index') }}"
-           class="{{ request()->routeIs('admin.armada.*') ? 'active' : '' }}">
-            <span class="menu-icon">🚢</span>
-            <span>Data Armada</span>
-        </a>
-
-        <a href="{{ route('admin.informasi.index') }}"
-           class="{{ request()->routeIs('admin.informasi.*') ? 'active' : '' }}">
-            <span class="menu-icon">ℹ️</span>
-            <span>Informasi</span>
-        </a>
-
-        <a href="{{ route('admin.pengumuman.index') }}"
-           class="{{ request()->routeIs('admin.pengumuman.*') ? 'active' : '' }}">
-            <span class="menu-icon">📢</span>
-            <span>Pengumuman</span>
-        </a>
-
-        <a href="{{ route('admin.pesan-masuk.index') }}"
-           class="{{ request()->routeIs('admin.pesan-masuk.*') ? 'active' : '' }}">
-            <span class="menu-icon">✉️</span>
-            <span>Pesan Masuk</span>
-        </a>
-
-    </nav>
-
-    <div class="sidebar-bottom">
-        <form action="{{ route('admin.logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="logout-btn">
-                <span class="menu-icon">🚪</span>
-                <span>Logout</span>
-            </button>
-        </form>
     </div>
+</div>
 
-</aside>
+<!-- Overview Metric Grid -->
+<section aria-label="Statistik Data Master" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+    <article class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Kepulauan</span>
+        <p class="font-headline text-headline-md text-on-surface tabular-nums">{{ $stats['totalWilayah'] }}</p>
+        <span class="font-body text-body-sm text-on-surface-variant">Wilayah aktif</span>
+    </article>
 
-<!-- KONTEN UTAMA -->
-<main class="main-content">
+    <article class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Pelabuhan</span>
+        <p class="font-headline text-headline-md text-on-surface tabular-nums">{{ $stats['totalPelabuhan'] }}</p>
+        <span class="font-body text-body-sm text-on-surface-variant">Terdaftar</span>
+    </article>
 
-    <div class="topbar">
+    <article class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Lintasan</span>
+        <p class="font-headline text-headline-md text-on-surface tabular-nums">{{ $stats['totalLintasan'] }}</p>
+        <span class="font-body text-body-sm text-on-surface-variant">Rute antarpulau</span>
+    </article>
 
-        <div>
-            <h1>Dashboard</h1>
-            <p>{{ now()->translatedFormat('l, d F Y') }}</p>
+    <article class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Armada</span>
+        <p class="font-headline text-headline-md text-on-surface tabular-nums">{{ $stats['totalArmada'] }}</p>
+        <span class="font-body text-body-sm text-success tabular-nums">{{ $stats['armadaBeroperasi'] }} operasi • {{ $stats['armadaPerbaikan'] }} dok</span>
+    </article>
+
+    <article class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Jadwal</span>
+        <p class="font-headline text-headline-md text-on-surface tabular-nums">{{ $stats['totalJadwal'] }}</p>
+        <span class="font-body text-body-sm text-on-surface-variant">Keberangkatan</span>
+    </article>
+
+    <article class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Pesan Masuk</span>
+        <p class="font-headline text-headline-md text-on-surface tabular-nums">{{ $stats['totalPesan'] }}</p>
+        <span class="font-body text-body-sm text-on-surface-variant">Laporan publik</span>
+    </article>
+</section>
+
+<!-- Analytics Charts -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+    <div class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+        <div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-md text-on-surface">Status Operasional Armada</h2>
+            <span class="px-2.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-md tabular-nums">
+                {{ $stats['totalArmada'] }} Kapal
+            </span>
         </div>
-
-        <!-- DROPDOWN ADMINISTRATOR -->
-        <div class="admin-dropdown">
-
-            <button type="button"
-                    class="admin-label"
-                    id="adminDropdownButton"
-                    onclick="toggleAdminDropdown()">
-
-                <span class="admin-avatar">{{ $inisialAdmin }}</span>
-                <span>{{ $namaAdmin }}</span>
-                <span class="dropdown-arrow">⌄</span>
-
-            </button>
-
-            <div class="dropdown-menu" id="adminDropdown">
-
-                <div class="dropdown-header">
-                    <strong>{{ $namaAdmin }}</strong>
-                    <small>{{ '@' . $usernameAdmin }}</small>
-                </div>
-
-                <a href="#" class="dropdown-item"
-                   onclick="event.preventDefault();">
-                    <span>👤</span>
-                    <span>Profil Administrator</span>
-                </a>
-
-                <a href="#" class="dropdown-item"
-                   onclick="event.preventDefault();">
-                    <span>⚙️</span>
-                    <span>Pengaturan Akun</span>
-                </a>
-
-                <div class="dropdown-divider"></div>
-
-                <form action="{{ route('admin.logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="dropdown-item dropdown-logout">
-                        <span>🚪</span>
-                        <span>Logout</span>
-                    </button>
-                </form>
-
+        <div class="p-5 flex flex-col items-center">
+            <div class="w-full max-w-[240px]">
+                <canvas id="statusArmadaChart"></canvas>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 mt-4 font-body text-body-sm text-on-surface-variant">
+                <span class="inline-flex items-center gap-1.5 tabular-nums">
+                    <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+                    Beroperasi ({{ $stats['armadaBeroperasi'] }})
+                </span>
+                <span class="inline-flex items-center gap-1.5 tabular-nums">
+                    <span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+                    Perbaikan ({{ $stats['armadaPerbaikan'] }})
+                </span>
+                <span class="inline-flex items-center gap-1.5 tabular-nums">
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+                    Berubah ({{ $stats['armadaBerubah'] }})
+                </span>
+                <span class="inline-flex items-center gap-1.5 tabular-nums">
+                    <span class="w-2.5 h-2.5 rounded-full bg-danger"></span>
+                    Tidak Aktif ({{ $stats['armadaTidakAktif'] }})
+                </span>
             </div>
         </div>
-
     </div>
 
-    <section class="welcome-card">
-        <h2>Selamat Datang, {{ $namaAdmin }} 👋</h2>
-        <p>
-            Selamat datang di halaman administrator LINTAS RAAS.
-            Kelola jadwal kapal, data armada, informasi, pengumuman,
-            dan pesan masuk melalui panel ini.
-        </p>
-    </section>
+    <div class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+        <div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-md text-on-surface">Komposisi Jenis Armada</h2>
+            <span class="px-2.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label text-label-md">
+                Tipe Kapal
+            </span>
+        </div>
+        <div class="p-5">
+            <div class="w-full h-[250px]">
+                <canvas id="jenisKapalChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <section class="stats-grid">
-
-        <div class="stat-card">
-            <div class="icon">📅</div>
-            <h3>{{ $totalJadwal }}</h3>
-            <p>Total Jadwal Kapal</p>
+<!-- Schedule Management Table & Islands List -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+    <div class="lg:col-span-8 bg-surface border border-outline-variant rounded-md overflow-hidden">
+        <div class="p-4 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <h2 class="font-headline text-title-lg text-on-surface">Jadwal Keberangkatan Terkini</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Daftar jadwal keberangkatan yang ditampilkan pada portal publik.</p>
+            </div>
+            <a href="{{ route('admin.jadwal-kapal.index') }}" class="px-3 py-1.5 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:bg-surface-container">
+                Kelola Semua →
+            </a>
         </div>
 
-        <div class="stat-card">
-            <div class="icon">🚢</div>
-            <h3>{{ $totalArmada }}</h3>
-            <p>Total Data Armada</p>
-        </div>
-
-        <div class="stat-card">
-            <div class="icon">ℹ️</div>
-            <h3>{{ $totalInformasi }}</h3>
-            <p>Total Informasi</p>
-        </div>
-
-        <div class="stat-card">
-            <div class="icon">📢</div>
-            <h3>{{ $totalPengumuman }}</h3>
-            <p>Total Pengumuman</p>
-        </div>
-
-        <div class="stat-card">
-            <div class="icon">✉️</div>
-            <h3>{{ $totalPesan }}</h3>
-            <p>Total Pesan Masuk</p>
-        </div>
-
-    </section>
-
-    <section class="content-card">
-
-        <div class="content-header">
-            <h2>Pesan Masuk Terbaru</h2>
-            <a href="{{ route('admin.pesan-masuk.index') }}">Lihat Semua →</a>
-        </div>
-
-        <div class="table-wrapper">
-            <table>
-                <thead>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container border-b border-outline-variant">
                     <tr>
-                        <th>No</th>
-                        <th>Nama</th>
-                        <th>Email</th>
-                        <th>Subjek</th>
-                        <th>Tanggal</th>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Jam</th>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Lintasan</th>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Kapal</th>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
                     </tr>
                 </thead>
-
-                <tbody>
-                    @forelse($pesanTerbaru as $pesan)
-                        <tr>
-                            <td>{{ $loop->iteration }}</td>
-                            <td>{{ $pesan->nama }}</td>
-                            <td>{{ $pesan->email }}</td>
-                            <td>{{ $pesan->subjek ?? '-' }}</td>
-                            <td>
-                                {{ $pesan->created_at ? $pesan->created_at->format('d-m-Y') : '-' }}
+                <tbody class="divide-y divide-outline-variant">
+                    @forelse($jadwalTerbaru as $j)
+                        @php
+                            $status = $j->status ?? 'Beroperasi';
+                            $badgeClass = match($status) {
+                                'Beroperasi', 'Terjadwal' => 'bg-success-container text-on-success-container',
+                                'Jadwal Berubah', 'Dalam Perbaikan' => 'bg-warning-container text-on-warning-container',
+                                default => 'bg-danger-container text-on-danger-container',
+                            };
+                        @endphp
+                        <tr class="hover:bg-background transition-colors duration-state-change">
+                            <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">
+                                {{ substr($j->jam_keberangkatan, 0, 5) }} WIB
+                            </td>
+                            <td class="px-4 py-3.5 font-body text-body-md text-on-surface">
+                                {{ $j->lintasan->nama_lintasan ?? $j->rute }}
+                            </td>
+                            <td class="px-4 py-3.5 font-body text-body-md text-on-surface font-semibold">
+                                {{ $j->armada->nama_kapal ?? $j->nama_kapal }}
+                            </td>
+                            <td class="px-4 py-3.5 whitespace-nowrap">
+                                <span class="px-2.5 py-1 rounded {{ $badgeClass }} font-label text-label-md">
+                                    {{ $status }}
+                                </span>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="empty-data">
-                                Belum ada pesan masuk.
+                            <td colspan="4" class="p-6 text-center font-body text-body-sm text-on-surface-variant">
+                                Belum ada jadwal pelayaran.
                             </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
+    </div>
 
-    </section>
+    <div class="lg:col-span-4 bg-surface border border-outline-variant rounded-md overflow-hidden">
+        <div class="p-4 border-b border-outline-variant flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-lg text-on-surface">Wilayah Kepulauan</h2>
+            <a href="{{ route('admin.wilayah.index') }}" class="font-label text-label-md text-secondary hover:text-primary">
+                Lihat Semua →
+            </a>
+        </div>
+        <div class="p-4 flex flex-col gap-2.5">
+            @foreach($wilayahList as $w)
+                <div class="p-3 rounded border border-outline-variant bg-background flex items-center justify-between gap-2">
+                    <div>
+                        <p class="font-label text-label-lg text-on-surface">{{ $w->nama_wilayah }}</p>
+                        <p class="font-body text-body-sm text-on-surface-variant tabular-nums">{{ $w->pelabahans_count }} Pelabuhan Terdaftar</p>
+                    </div>
+                    <a href="{{ route('admin.wilayah.edit', $w->id) }}" class="px-2.5 py-1 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:bg-surface-container">
+                        Ubah
+                    </a>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
 
-</main>
-
+@push('scripts')
 <script>
-    function toggleAdminDropdown() {
-        const menu = document.getElementById('adminDropdown');
-        const button = document.getElementById('adminDropdownButton');
-
-        menu.classList.toggle('show');
-        button.classList.toggle('active');
-    }
-
-    document.addEventListener('click', function(event) {
-        const dropdown = document.querySelector('.admin-dropdown');
-        const menu = document.getElementById('adminDropdown');
-        const button = document.getElementById('adminDropdownButton');
-
-        if (!dropdown.contains(event.target)) {
-            menu.classList.remove('show');
-            button.classList.remove('active');
+document.addEventListener('DOMContentLoaded', function () {
+    var ctxStatus = document.getElementById('statusArmadaChart').getContext('2d');
+    new Chart(ctxStatus, {
+        type: 'doughnut',
+        data: {
+            labels: {!! json_encode($chartData['statusLabels']) !!},
+            datasets: [{
+                data: {!! json_encode($chartData['statusValues']) !!},
+                backgroundColor: ['#15803D', '#D97706', '#256D9B', '#DC2626'],
+                borderWidth: 2,
+                borderColor: '#FFFFFF'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            cutout: '68%'
         }
     });
 
-    document.addEventListener('keydown', function(event) {
-        if (event.key === 'Escape') {
-            document.getElementById('adminDropdown').classList.remove('show');
-            document.getElementById('adminDropdownButton').classList.remove('active');
+    var ctxJenis = document.getElementById('jenisKapalChart').getContext('2d');
+    new Chart(ctxJenis, {
+        type: 'bar',
+        data: {
+            labels: {!! json_encode(array_keys($chartData['jenisKapal'])) !!},
+            datasets: [{
+                label: 'Jumlah Kapal',
+                data: {!! json_encode(array_values($chartData['jenisKapal'])) !!},
+                backgroundColor: '#12304A',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+            plugins: { legend: { display: false } }
         }
     });
+});
 </script>
+@endpush
 
-</body>
-</html>
+@endsection
