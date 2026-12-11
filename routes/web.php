@@ -51,9 +51,13 @@ Route::get('/pengumuman', [PublicController::class, 'pengumuman'])->name('pengum
 // KONTAK RESMI INSTANSI
 Route::get('/kontak', [PublicController::class, 'kontak'])->name('kontak');
 
-// FORM PESAN MASUK DARI PUBLIK
+// FORM PESAN MASUK / KOMENTAR DARI PUBLIK
 Route::post('/pesan-masuk', [PesanMasukController::class, 'store'])
     ->name('pesan-masuk.store');
+Route::put('/pesan-masuk/{id}', [PesanMasukController::class, 'updatePublic'])
+    ->name('pesan-masuk.update');
+Route::delete('/pesan-masuk/{id}', [PesanMasukController::class, 'destroyPublic'])
+    ->name('pesan-masuk.destroy');
 
 
 

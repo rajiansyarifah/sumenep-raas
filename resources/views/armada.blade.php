@@ -12,7 +12,7 @@
     :breadcrumbs="[['label' => 'Armada Kapal']]"
     stat-label="Armada Terdaftar"
     :stat-value="$armadas->count() . ' Kapal'"
-    action-label="Lihat Jadwal"
+    action-label="Lihat Jadwal" 
     :action-url="route('jadwal')"
 />
 

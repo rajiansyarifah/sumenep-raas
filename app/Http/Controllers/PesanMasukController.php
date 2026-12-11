@@ -57,4 +57,29 @@ class PesanMasukController extends Controller
         return redirect()->route('admin.pesan-masuk.index')
             ->with('success', 'Pesan berhasil dihapus!');
     }
+
+    // Mengubah komentar dari halaman kontak publik
+    public function updatePublic(Request $request, $id)
+    {
+        $pesanMasuk = PesanMasuk::findOrFail($id);
+
+        $data = $request->validate([
+            'nama' => 'required|string|max:255',
+            'subjek' => 'required|string|max:255',
+            'pesan' => 'required|string',
+        ]);
+
+        $pesanMasuk->update($data);
+
+        return redirect()->back()->with('success', 'Komentar berhasil diperbarui.');
+    }
+
+    // Menghapus komentar dari halaman kontak publik
+    public function destroyPublic($id)
+    {
+        $pesanMasuk = PesanMasuk::findOrFail($id);
+        $pesanMasuk->delete();
+
+        return redirect()->back()->with('success', 'Komentar berhasil dihapus.');
+    }
 }

@@ -331,12 +331,34 @@
                     <i data-lucide="activity" class="w-3.5 h-3.5 text-secondary" aria-hidden="true"></i>
                     <span>Status Cepat</span>
                 </a>
-                <div class="hidden sm:flex flex-col items-end">
-                    <span class="font-label text-label-md text-on-surface">{{ auth('admin')->user()->name ?? 'Operator Bidang Pelayaran' }}</span>
-                    <span class="font-body text-body-sm text-on-surface-variant">Disperkimhub Sumenep</span>
-                </div>
-                <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">
-                    {{ strtoupper(substr(auth('admin')->user()->name ?? 'AD', 0, 2)) }}
+                <div class="relative" id="admin-profile-dropdown-wrapper">
+                    <button type="button" id="admin-profile-btn" onclick="document.getElementById('admin-profile-menu').classList.toggle('hidden')"
+                            class="flex items-center gap-2.5 px-2 py-1 rounded-md hover:bg-surface-container transition-colors cursor-pointer">
+                        <div class="hidden sm:flex flex-col items-end">
+                            <span class="font-label text-label-md text-on-surface">{{ auth('admin')->user()->name ?? 'Operator Bidang Pelayaran' }}</span>
+                            <span class="font-body text-body-sm text-on-surface-variant">Disperkimhub Sumenep</span>
+                        </div>
+                        <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">
+                            {{ strtoupper(substr(auth('admin')->user()->name ?? 'AD', 0, 2)) }}
+                        </div>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                    </button>
+
+                    <div id="admin-profile-menu" class="hidden absolute right-0 mt-2 w-48 bg-surface border border-outline-variant rounded-md shadow-lg py-1 z-50">
+                        <button type="button" onclick="document.getElementById('admin-profile-menu').classList.add('hidden'); document.getElementById('admin-forgot-modal').classList.remove('hidden');"
+                                class="w-full px-4 py-2 text-left text-sm text-on-surface hover:bg-surface-container flex items-center gap-2">
+                            <i data-lucide="key-round" class="w-4 h-4 text-secondary" aria-hidden="true"></i>
+                            <span>Lupa Sandi</span>
+                        </button>
+                        <div class="border-t border-outline-variant my-1"></div>
+                        <form action="{{ route('admin.logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="w-full px-4 py-2 text-left text-sm text-danger hover:bg-danger-container/40 flex items-center gap-2 font-semibold">
+                                <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                                <span>Logout</span>
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </header>
@@ -412,7 +434,156 @@
     }
     updateAdminRealtimeClock();
     setInterval(updateAdminRealtimeClock, 1000);
+
+    // Close profile dropdown when clicking outside
+    document.addEventListener('click', function (e) {
+        const wrapper = document.getElementById('admin-profile-dropdown-wrapper');
+        const menu = document.getElementById('admin-profile-menu');
+        if (wrapper && menu && !wrapper.contains(e.target)) {
+            menu.classList.add('hidden');
+        }
+    });
+
+    // Item 11: Add required (*) legend to admin forms
+    document.querySelectorAll('main form').forEach(function (form) {
+        if (form.querySelector('input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], select, textarea')) {
+            if (!form.dataset.hasRequiredLegend && !form.closest('#admin-profile-dropdown-wrapper')) {
+                form.dataset.hasRequiredLegend = '1';
+                const legend = document.createElement('div');
+                legend.className = 'mb-4 px-3 py-2 rounded bg-slate-50 border border-slate-200 text-xs text-slate-600';
+                legend.innerHTML = '<span class="text-danger font-bold">*</span> <strong>Wajib diisi.</strong> Kolom tanpa tanda bintang (<span class="text-danger font-bold">*</span>) bersifat opsional (tidak wajib diisi).';
+                form.prepend(legend);
+            }
+        }
+    });
+
+    // Items 12, 13, 14: Enhance every admin table with Search, Asc/Desc Sort, and Download CSV
+    document.querySelectorAll('main table').forEach(function (table, idx) {
+        if (table.dataset.enhanced) return;
+        table.dataset.enhanced = '1';
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'flex flex-wrap items-center justify-between gap-3 mb-3 p-3 bg-slate-50 border border-slate-200 rounded-md';
+
+        const searchWrap = document.createElement('div');
+        searchWrap.className = 'flex items-center gap-2 flex-1 min-w-[220px]';
+        const searchInput = document.createElement('input');
+        searchInput.type = 'search';
+        searchInput.placeholder = 'Cari data di tabel...';
+        searchInput.className = 'w-full max-w-xs h-9 px-3 rounded border border-slate-300 bg-white text-sm text-slate-800 focus:border-secondary focus:ring-1 focus:ring-secondary';
+        searchWrap.appendChild(searchInput);
+
+        const actionsWrap = document.createElement('div');
+        actionsWrap.className = 'flex items-center gap-2';
+
+        const sortHint = document.createElement('span');
+        sortHint.className = 'hidden sm:inline text-xs text-slate-500';
+        sortHint.textContent = 'Klik header kolom untuk urutkan (Asc/Desc)';
+
+        const downloadBtn = document.createElement('button');
+        downloadBtn.type = 'button';
+        downloadBtn.className = 'h-9 inline-flex items-center gap-1.5 px-3 rounded bg-primary text-white text-xs font-semibold hover:bg-secondary transition-colors cursor-pointer';
+        downloadBtn.innerHTML = '<span>Download CSV</span>';
+
+        actionsWrap.appendChild(sortHint);
+        actionsWrap.appendChild(downloadBtn);
+        toolbar.appendChild(searchWrap);
+        toolbar.appendChild(actionsWrap);
+
+        table.parentNode.insertBefore(toolbar, table);
+
+        const tbody = table.querySelector('tbody');
+        if (!tbody) return;
+
+        // Search filter
+        searchInput.addEventListener('input', function () {
+            const q = this.value.trim().toLowerCase();
+            Array.from(tbody.querySelectorAll('tr')).forEach(function (row) {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(q) ? '' : 'none';
+            });
+        });
+
+        // Ascending / Descending sort on header click
+        const headers = table.querySelectorAll('thead th');
+        headers.forEach(function (th, colIndex) {
+            if (th.textContent.trim().toLowerCase() === 'aksi') return;
+            th.style.cursor = 'pointer';
+            th.title = 'Klik untuk mengurutkan Ascending / Descending';
+            let asc = true;
+            const indicator = document.createElement('span');
+            indicator.className = 'ml-1 text-xs text-slate-400';
+            indicator.textContent = '↕';
+            th.appendChild(indicator);
+
+            th.addEventListener('click', function () {
+                const rows = Array.from(tbody.querySelectorAll('tr'));
+                rows.sort(function (a, b) {
+                    const aText = (a.children[colIndex]?.textContent || '').trim();
+                    const bText = (b.children[colIndex]?.textContent || '').trim();
+                    const aNum = parseFloat(aText.replace(/[^0-9.-]/g, ''));
+                    const bNum = parseFloat(bText.replace(/[^0-9.-]/g, ''));
+                    if (!isNaN(aNum) && !isNaN(bNum) && aText !== '' && bText !== '') {
+                        return asc ? aNum - bNum : bNum - aNum;
+                    }
+                    return asc ? aText.localeCompare(bText, 'id') : bText.localeCompare(aText, 'id');
+                });
+                headers.forEach(function (h) {
+                    const ind = h.querySelector('span:last-child');
+                    if (ind && ['↕', '↑', '↓'].includes(ind.textContent)) ind.textContent = '↕';
+                });
+                indicator.textContent = asc ? '↑' : '↓';
+                asc = !asc;
+                rows.forEach(function (r) { tbody.appendChild(r); });
+            });
+        });
+
+        // Download CSV
+        downloadBtn.addEventListener('click', function () {
+            const csvRows = [];
+            const allRows = table.querySelectorAll('tr');
+            allRows.forEach(function (row) {
+                if (row.style.display === 'none') return;
+                const cols = Array.from(row.querySelectorAll('th, td')).map(function (cell) {
+                    let text = cell.innerText.replace(/\s+/g, ' ').trim();
+                    text = text.replace(/"/g, '""');
+                    return '"' + text + '"';
+                });
+                csvRows.push(cols.join(','));
+            });
+            const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'data-admin-' + (idx + 1) + '.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+    });
 </script>
+
+<!-- Modal Lupa Sandi Admin -->
+<div id="admin-forgot-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline-variant rounded-md max-w-md w-full p-6 shadow-lg flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+            <h3 class="font-headline text-lg font-bold text-on-surface">Lupa Sandi</h3>
+            <button type="button" onclick="document.getElementById('admin-forgot-modal').classList.add('hidden')" class="text-on-surface-variant hover:text-on-surface">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+            Untuk mereset kata sandi akun Administrator, silakan hubungi Super Administrator atau pengelola sistem Disperkimhub Kabupaten Sumenep.
+        </p>
+        <div class="flex justify-end">
+            <button type="button" onclick="document.getElementById('admin-forgot-modal').classList.add('hidden')"
+                    class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-secondary">
+                Tutup
+            </button>
+        </div>
+    </div>
+</div>
 @stack('scripts')
 </body>
 </html>

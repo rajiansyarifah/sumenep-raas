@@ -99,24 +99,82 @@
                 @csrf
 
                 <label class="flex flex-col gap-1.5">
-                    <span class="font-label text-xs font-semibold text-on-surface">Username / Email</span>
-                    <input type="text" name="username" value="{{ old('username') }}" placeholder="Masukkan username" required autofocus
+                    <span class="font-label text-xs font-semibold text-on-surface">Login (Username / Email) <span class="text-danger">*</span></span>
+                    <input type="text" name="username" value="{{ old('username') }}" placeholder="Masukkan username atau email" required autofocus
                            class="h-10 px-3 rounded border border-outline bg-surface text-on-surface text-sm focus:border-secondary focus:ring-1 focus:ring-secondary">
                 </label>
 
-                <label class="flex flex-col gap-1.5">
-                    <span class="font-label text-xs font-semibold text-on-surface">Kata Sandi</span>
-                    <input type="password" name="password" placeholder="Masukkan kata sandi" required
-                           class="h-10 px-3 rounded border border-outline bg-surface text-on-surface text-sm focus:border-secondary focus:ring-1 focus:ring-secondary">
-                </label>
+                <div class="flex flex-col gap-1.5">
+                    <span class="font-label text-xs font-semibold text-on-surface">Password <span class="text-danger">*</span></span>
+                    <div class="relative">
+                        <input id="admin-login-password" type="password" name="password" placeholder="Masukkan password" required
+                               class="w-full h-10 pl-3 pr-10 rounded border border-outline bg-surface text-on-surface text-sm focus:border-secondary focus:ring-1 focus:ring-secondary">
+                        <button type="button" id="toggle-login-password" aria-label="Tampilkan atau sembunyikan password"
+                                class="absolute inset-y-0 right-0 px-3 flex items-center text-on-surface-variant hover:text-on-surface">
+                            <i data-lucide="eye" class="w-4 h-4" id="eye-icon-open"></i>
+                            <i data-lucide="eye-off" class="w-4 h-4 hidden" id="eye-icon-closed"></i>
+                        </button>
+                    </div>
+                </div>
 
-                <button type="submit" class="mt-2 h-10 inline-flex items-center justify-center gap-2 px-5 rounded bg-primary text-on-primary font-label text-sm font-semibold hover:bg-secondary transition-colors">
-                    <i data-lucide="log-in" class="w-4 h-4" aria-hidden="true"></i>
-                    <span>Masuk Dasbor</span>
-                </button>
+                <div class="flex items-center justify-between gap-2 text-xs">
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-on-surface-variant">
+                        <input type="checkbox" name="remember" value="1" class="rounded border-outline text-primary focus:ring-secondary">
+                        <span>Remember Me</span>
+                    </label>
+                    <button type="button" onclick="document.getElementById('forgot-password-modal').classList.remove('hidden')"
+                            class="font-semibold text-secondary hover:underline">
+                        Forgot Password?
+                    </button>
+                </div>
+
+                <div class="mt-2 grid grid-cols-2 gap-3">
+                    <button type="submit" class="h-10 inline-flex items-center justify-center gap-2 px-5 rounded bg-primary text-on-primary font-label text-sm font-semibold hover:bg-secondary transition-colors">
+                        <i data-lucide="log-in" class="w-4 h-4" aria-hidden="true"></i>
+                        <span>Masuk Dasbor</span>
+                    </button>
+                    <button type="reset" class="h-10 inline-flex items-center justify-center gap-2 px-5 rounded border border-outline bg-surface text-on-surface font-label text-sm font-semibold hover:bg-background transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
             </form>
         </div>
     </div>
+
+    <!-- Modal Forgot Password -->
+    <div id="forgot-password-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+        <div class="bg-surface border border-outline-variant rounded-md max-w-md w-full p-6 shadow-lg flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-headline text-lg font-bold text-on-surface">Lupa Password</h3>
+                <button type="button" onclick="document.getElementById('forgot-password-modal').classList.add('hidden')" class="text-on-surface-variant hover:text-on-surface">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+                Untuk mengatur ulang kata sandi akun Administrator Disperkimhub Sumenep, silakan hubungi Super Administrator atau tim IT Disperkimhub melalui kontak resmi instansi.
+            </p>
+            <div class="flex justify-end">
+                <button type="button" onclick="document.getElementById('forgot-password-modal').classList.add('hidden')"
+                        class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-secondary">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('toggle-login-password')?.addEventListener('click', function () {
+            const input = document.getElementById('admin-login-password');
+            const openIcon = document.getElementById('eye-icon-open');
+            const closedIcon = document.getElementById('eye-icon-closed');
+            if (!input) return;
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            openIcon?.classList.toggle('hidden', isPassword);
+            closedIcon?.classList.toggle('hidden', !isPassword);
+        });
+    </script>
 
 </body>
 </html>

@@ -35,6 +35,7 @@ class PublicController extends Controller
 
         $armadas = Armada::latest()->take(6)->get();
         $pengumumans = Pengumuman::latest()->take(3)->get();
+        $informasis = Informasi::latest()->take(4)->get();
 
         $stats = [
             'totalWilayah' => Wilayah::where('status', 'Aktif')->count(),
@@ -45,7 +46,7 @@ class PublicController extends Controller
             'armadaDocking' => Armada::where('status', 'Dalam Perbaikan')->count(),
         ];
 
-        return view('beranda', compact('wilayahs', 'pelabahans', 'lintasans', 'jadwals', 'armadas', 'pengumumans', 'stats'));
+        return view('beranda', compact('wilayahs', 'pelabahans', 'lintasans', 'jadwals', 'armadas', 'pengumumans', 'informasis', 'stats'));
     }
 
     // Halaman Daftar Wilayah / Pulau
@@ -233,6 +234,7 @@ class PublicController extends Controller
     // Halaman Kontak
     public function kontak()
     {
-        return view('kontak');
+        $komentars = \App\Models\PesanMasuk::latest()->get();
+        return view('kontak', compact('komentars'));
     }
 }

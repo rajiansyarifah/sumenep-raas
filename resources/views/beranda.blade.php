@@ -4,42 +4,40 @@
 
 @section('content')
 
-<!-- Hero Section -->
-<section class="relative bg-navy text-white">
-    <div class="relative min-h-[480px] lg:min-h-[540px] flex items-center overflow-hidden">
-        <img src="{{ asset('images/hero-beranda.jpg') }}"
-             alt="Kapal penyeberangan Ro-Pax menuju dermaga kepulauan Kabupaten Sumenep"
-             class="absolute inset-0 w-full h-full object-cover object-center">
-        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(9, 29, 48, 0.92) 0%, rgba(15, 41, 66, 0.78) 48%, rgba(15, 41, 66, 0.18) 100%);" aria-hidden="true"></div>
-
-        <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div class="max-w-xl flex flex-col gap-4">
-                <span class="animate-hero inline-flex w-fit items-center gap-2 px-3 py-1 rounded-full bg-ocean text-xs font-semibold tracking-wide text-white uppercase shadow-sm">
-                    Portal Resmi Transportasi Laut
+<!-- Berita Baru & Pengumuman Terkini (Di Bawah Header) -->
+<section class="bg-amber-50 border-b border-amber-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-600 text-white text-xs font-bold uppercase tracking-wider shrink-0">
+                    <i data-lucide="megaphone" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Berita Baru</span>
                 </span>
-                <h1 class="animate-hero animate-hero-delay-1 text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-[1.15] tracking-tight drop-shadow-sm">
-                    Layanan Informasi Pelayaran Kepulauan Sumenep
-                </h1>
-                <p class="animate-hero animate-hero-delay-2 text-base text-slate-100 leading-relaxed">
-                    Akses jadwal keberangkatan kapal, informasi pelabuhan, rute penyeberangan antar-pulau, dan pengumuman operasional Disperkimhub Kabupaten Sumenep.
-                </p>
-                <div class="animate-hero animate-hero-delay-3 flex flex-wrap items-center gap-3 pt-2">
-                    <a href="{{ route('jadwal') }}" class="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white text-navy text-sm font-semibold hover:bg-sky-50 transition-colors shadow-sm">
-                        <span>Lihat Semua Jadwal</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
-                    </a>
-                    <a href="{{ route('pelabuhan') }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-white/60 bg-navy/40 text-white text-sm font-semibold hover:bg-white/15 transition-colors">
-                        <span>Jelajahi Pelabuhan</span>
-                    </a>
-                </div>
+                @if(isset($pengumumans) && $pengumumans->count() > 0)
+                    <p class="text-sm font-medium text-amber-950">
+                        <span class="font-bold">{{ $pengumumans->first()->judul ?? 'Pengumuman Operasional' }}:</span>
+                        {{ \Illuminate\Support\Str::limit(strip_tags($pengumumans->first()->isi ?? 'Cuaca buruk hari ini kapal tidak bisa berangkat. Harap pantau pembaruan jadwal pelayaran.'), 140) }}
+                    </p>
+                @else
+                    <p class="text-sm font-medium text-amber-950">
+                        <span class="font-bold">Peringatan Cuaca Maritim:</span>
+                        Cuaca buruk hari ini kapal tidak bisa berangkat pada beberapa lintasan. Harap pantau jadwal dan informasi pelabuhan terbaru.
+                    </p>
+                @endif
             </div>
+            <a href="#informasi-pengumuman" class="inline-flex items-center gap-1 text-xs font-bold text-amber-800 hover:text-amber-950 shrink-0">
+                <span>Lihat Selengkapnya</span>
+                <i data-lucide="arrow-down" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </a>
         </div>
     </div>
+</section>
 
-    <!-- Floating Quick Schedule Lookup Bar -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative -mt-10 z-20 pb-10">
+<!-- Cari Jadwal (Di Bawah Berita Baru) -->
+<section class="bg-slate-100 border-b border-slate-200 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <form action="{{ route('jadwal') }}" method="GET"
-              class="animate-hero animate-hero-delay-4 bg-white text-slate-900 border border-slate-200 rounded-xl p-5 grid grid-cols-1 md:grid-cols-4 gap-4 items-end shadow-[0_12px_32px_rgba(15,41,66,0.10)]">
+              class="bg-white text-slate-900 border border-slate-200 rounded-xl p-5 grid grid-cols-1 md:grid-cols-4 gap-4 items-end shadow-sm">
             <label class="flex flex-col gap-1.5">
                 <span class="text-xs font-semibold text-slate-700">Pelabuhan Asal</span>
                 <select name="asal_id" class="h-10 px-3 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:border-ocean focus:ring-1 focus:ring-ocean">
@@ -75,6 +73,39 @@
                 <span>Cari Jadwal</span>
             </button>
         </form>
+    </div>
+</section>
+
+<!-- Hero Section -->
+<section class="relative bg-navy text-white">
+    <div class="relative min-h-[440px] lg:min-h-[500px] flex items-center overflow-hidden">
+        <img src="{{ asset('images/hero-beranda.jpg') }}"
+             alt="Kapal penyeberangan Ro-Pax menuju dermaga kepulauan Kabupaten Sumenep"
+             class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(9, 29, 48, 0.92) 0%, rgba(15, 41, 66, 0.78) 48%, rgba(15, 41, 66, 0.18) 100%);" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="max-w-xl flex flex-col gap-4">
+                <span class="animate-hero inline-flex w-fit items-center gap-2 px-3 py-1 rounded-full bg-ocean text-xs font-semibold tracking-wide text-white uppercase shadow-sm">
+                    Portal Resmi Transportasi Laut
+                </span>
+                <h1 class="animate-hero animate-hero-delay-1 text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-[1.15] tracking-tight drop-shadow-sm">
+                    Layanan Informasi Pelayaran Kepulauan Sumenep
+                </h1>
+                <p class="animate-hero animate-hero-delay-2 text-base text-slate-100 leading-relaxed">
+                    Akses jadwal keberangkatan kapal, informasi pelabuhan, rute penyeberangan antar-pulau, dan pengumuman operasional Disperkimhub Kabupaten Sumenep.
+                </p>
+                <div class="animate-hero animate-hero-delay-3 flex flex-wrap items-center gap-3 pt-2">
+                    <a href="{{ route('jadwal') }}" class="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white text-navy text-sm font-semibold hover:bg-sky-50 transition-colors shadow-sm">
+                        <span>Silahkan memencet Jadwal Kapal untuk melihat jadwal kapal</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
+                    </a>
+                    <a href="{{ route('pelabuhan') }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-white/60 bg-navy/40 text-white text-sm font-semibold hover:bg-white/15 transition-colors">
+                        <span>Jelajahi Pelabuhan</span>
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -296,45 +327,106 @@
     </div>
 </section>
 
-<!-- Official Announcements Section -->
-<section id="pengumuman" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-    <div class="bg-white border border-slate-200/90 rounded-xl shadow-sm overflow-hidden">
-        <div class="p-6 border-b border-slate-200 flex flex-wrap items-end justify-between gap-4">
-            <div>
-                <span class="text-xs font-semibold text-ocean uppercase tracking-wider">Informasi Publik</span>
-                <h2 class="text-xl font-bold text-slate-900 mt-0.5">Pengumuman Resmi</h2>
+<!-- Merged Informasi & Pengumuman Section -->
+<section id="informasi-pengumuman" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Pengumuman Resmi -->
+        <div class="bg-white border border-slate-200/90 rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <div class="p-6 border-b border-slate-200 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Peringatan & Pengumuman</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-0.5">Pengumuman Operasional</h2>
+                </div>
+                <a href="{{ route('pengumuman') }}" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-ocean hover:text-navy transition-colors">
+                    <span>Lihat Selengkapnya</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
+                </a>
             </div>
-            <a href="{{ route('pengumuman') }}" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-ocean hover:text-navy transition-colors">
-                <span>Semua Pengumuman</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
-            </a>
-        </div>
 
-        <div class="divide-y divide-slate-200/80">
-            @forelse($pengumumans as $item)
-                <article class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
-                    <div class="flex flex-col gap-1.5">
+            <div class="divide-y divide-slate-200/80 flex-1">
+                @forelse($pengumumans as $item)
+                    <article class="p-5 sm:p-6 flex flex-col gap-2 hover:bg-slate-50/70 transition-colors">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-ocean text-xs font-semibold">
-                                {{ $item->kategori ?? 'Operasional' }}
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold">
+                                {{ $item->kategori ?? 'Cuaca & Operasional' }}
                             </span>
                             <time class="text-xs text-slate-500 tabular-nums">
                                 {{ \Carbon\Carbon::parse($item->tanggal ?? $item->created_at)->translatedFormat('d F Y') }}
                             </time>
                         </div>
                         <h3 class="text-base font-bold text-slate-900">{{ $item->judul }}</h3>
-                        <p class="text-sm text-slate-600 max-w-3xl">
-                            {{ Str::limit(strip_tags($item->isi), 160) }}
+                        <p class="text-sm text-slate-600">
+                            {{ Str::limit(strip_tags($item->isi), 140) }}
                         </p>
-                    </div>
-                    <a href="{{ route('pengumuman') }}" class="shrink-0 text-sm font-semibold text-ocean hover:text-navy">Baca Selengkapnya →</a>
-                </article>
-            @empty
-                <div class="p-6 flex items-center gap-3 text-sm text-slate-500">
-                    <i data-lucide="megaphone" class="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true"></i>
-                    <span>Belum ada pengumuman terbaru yang diterbitkan saat ini.</span>
+                        <a href="{{ route('pengumuman') }}" class="inline-flex items-center gap-1 text-sm font-semibold text-ocean hover:text-navy w-fit mt-1">
+                            <span>Lihat Selengkapnya</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        </a>
+                    </article>
+                @empty
+                    <article class="p-5 sm:p-6 flex flex-col gap-2 bg-amber-50/40">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">
+                                Peringatan Cuaca
+                            </span>
+                            <time class="text-xs text-slate-500 tabular-nums">{{ now('Asia/Jakarta')->translatedFormat('d F Y') }}</time>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">Cuaca Buruk Hari Ini Kapal Tidak Bisa Berangkat</h3>
+                        <p class="text-sm text-slate-600">
+                            Berdasarkan informasi cuaca maritim terkini, beberapa jadwal keberangkatan kapal ditunda sementara demi keselamatan pelayaran.
+                        </p>
+                        <a href="{{ route('pengumuman') }}" class="inline-flex items-center gap-1 text-sm font-semibold text-ocean hover:text-navy w-fit mt-1">
+                            <span>Lihat Selengkapnya</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        </a>
+                    </article>
+                @endforelse
+            </div>
+        </div>
+
+        <!-- Informasi & Panduan Pelayaran -->
+        <div class="bg-white border border-slate-200/90 rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <div class="p-6 border-b border-slate-200 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-semibold text-ocean uppercase tracking-wider">Panduan & Berita</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-0.5">Informasi Pelayaran</h2>
                 </div>
-            @endforelse
+                <a href="{{ route('informasi') }}" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-ocean hover:text-navy transition-colors">
+                    <span>Lihat Selengkapnya</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <div class="divide-y divide-slate-200/80 flex-1">
+                @forelse($informasis ?? [] as $info)
+                    <article class="p-5 sm:p-6 flex flex-col gap-2 hover:bg-slate-50/70 transition-colors">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-ocean text-xs font-semibold">
+                                {{ $info->kategori ?? 'Informasi' }}
+                            </span>
+                            <time class="text-xs text-slate-500 tabular-nums">
+                                {{ \Carbon\Carbon::parse($info->created_at)->translatedFormat('d F Y') }}
+                            </time>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">{{ $info->judul }}</h3>
+                        <p class="text-sm text-slate-600">
+                            {{ Str::limit(strip_tags($info->isi ?? $info->deskripsi ?? ''), 140) }}
+                        </p>
+                        <a href="{{ route('informasi') }}" class="inline-flex items-center gap-1 text-sm font-semibold text-ocean hover:text-navy w-fit mt-1">
+                            <span>Lihat Selengkapnya</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        </a>
+                    </article>
+                @empty
+                    <div class="p-6 flex flex-col gap-2 text-sm text-slate-500">
+                        <p>Informasi panduan penumpang, fasilitas pelabuhan, dan prosedur keberangkatan tersedia di halaman informasi.</p>
+                        <a href="{{ route('informasi') }}" class="inline-flex items-center gap-1 text-sm font-semibold text-ocean hover:text-navy w-fit">
+                            <span>Lihat Selengkapnya</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                @endforelse
+            </div>
         </div>
     </div>
 </section>

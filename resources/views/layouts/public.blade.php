@@ -157,14 +157,11 @@
                 <nav aria-label="Navigasi Utama" class="hidden xl:flex items-center gap-1">
                     @php
                         $navItems = [
-                            ['label' => 'Beranda', 'route' => 'beranda', 'active' => request()->routeIs('beranda')],
                             ['label' => 'Jadwal Kapal', 'route' => 'jadwal', 'active' => request()->routeIs('jadwal')],
                             ['label' => 'Kepulauan', 'route' => 'wilayah', 'active' => request()->routeIs('wilayah*')],
                             ['label' => 'Pelabuhan', 'route' => 'pelabuhan', 'active' => request()->routeIs('pelabuhan')],
                             ['label' => 'Lintasan', 'route' => 'lintasan', 'active' => request()->routeIs('lintasan')],
                             ['label' => 'Armada', 'route' => 'armada', 'active' => request()->routeIs('armada')],
-                            ['label' => 'Informasi', 'route' => 'informasi', 'active' => request()->routeIs('informasi')],
-                            ['label' => 'Pengumuman', 'route' => 'pengumuman', 'active' => request()->routeIs('pengumuman')],
                             ['label' => 'Kontak', 'route' => 'kontak', 'active' => request()->routeIs('kontak')],
                         ];
                     @endphp

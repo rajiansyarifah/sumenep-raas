@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="1200" viewBox="0 0 1580 1200" font-family="'Segoe UI', Arial, sans-serif">
+<rect width="1580" height="1200" fill="#ffffff"/>
+<rect x="250" y="70" width="1080" height="1070" rx="18" fill="#FBFDFF" stroke="#12304A" stroke-width="2.2"/>
+<text x="790" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#12304A">SISTEM INFORMASI TRANSPORTASI LAUT KEPULAUAN SUMENEP</text>
+<text x="490" y="132" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0E7490" letter-spacing="1">LAYANAN PUBLIK</text>
+<text x="1080" y="132" text-anchor="middle" font-size="12.5" font-weight="700" fill="#256D9B" letter-spacing="1">MANAJEMEN ADMIN</text>
+<line x1="152" y1="544" x2="330" y2="175" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="152" y1="544" x2="330" y2="257" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="152" y1="544" x2="330" y2="339" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="152" y1="544" x2="330" y2="421" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="152" y1="544" x2="330" y2="503" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="152" y1="544" x2="330" y2="585" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="152" y1="544" x2="330" y2="667" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="152" y1="544" x2="330" y2="749" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="152" y1="544" x2="330" y2="831" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="152" y1="544" x2="330" y2="913" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1428" y1="626" x2="1240" y2="175" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1428" y1="626" x2="1240" y2="257" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1428" y1="626" x2="1240" y2="339" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1428" y1="626" x2="1240" y2="421" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1428" y1="626" x2="1240" y2="503" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1428" y1="626" x2="1240" y2="585" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1428" y1="626" x2="1240" y2="667" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1428" y1="626" x2="1240" y2="749" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1428" y1="626" x2="1240" y2="831" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1428" y1="626" x2="1240" y2="913" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1428" y1="626" x2="1240" y2="995" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1428" y1="626" x2="1240" y2="1077" stroke="#94A3B8" stroke-width="1.4"/>
+<ellipse cx="490" cy="175" rx="160" ry="34" fill="#E6F2FF" stroke="#256D9B" stroke-width="1.8"/>
+<text x="490" y="179.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Melihat Beranda</text>
+<ellipse cx="490" cy="257" rx="160" ry="34" fill="#E6F2FF" stroke="#256D9B" stroke-width="1.8"/>
+<text x="490" y="261.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Melihat Data Kepulauan</text>
+<ellipse cx="490" cy="339" rx="160" ry="34" fill="#E6F2FF" stroke="#256D9B" stroke-width="1.8"/>
+<text x="490" y="343.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Melihat Detail Wilayah</text>
+<ellipse cx="490" cy="421" rx="160" ry="34" fill="#E6F2FF" stroke="#256D9B" stroke-width="1.8"/>
+<text x="490" y="425.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Melihat Data Pelabuhan</text>
+<ellipse cx="490" cy="503" rx="160" ry="34" fill="#E6F2FF" stroke="#256D9B" stroke-width="1.8"/>
+<text x="490" y="507.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Melihat Lintasan / Rute</text>
+<ellipse cx="490" cy="585" rx="160" ry="34" fill="#E6F2FF" stroke="#256D9B" stroke-width="1.8"/>
+<text x="490" y="589.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Melihat Jadwal Kapal</text>
+<ellipse cx="490" cy="667" rx="160" ry="34" fill="#E6F2FF" stroke="#256D9B" stroke-width="1.8"/>
+<text x="490" y="671.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Melihat Armada Kapal</text>
+<ellipse cx="490" cy="749" rx="160" ry="34" fill="#E6F2FF" stroke="#256D9B" stroke-width="1.8"/>
+<text x="490" y="753.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Melihat Informasi</text>
+<ellipse cx="490" cy="831" rx="160" ry="34" fill="#E6F2FF" stroke="#256D9B" stroke-width="1.8"/>
+<text x="490" y="835.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Melihat Pengumuman</text>
+<ellipse cx="490" cy="913" rx="160" ry="34" fill="#E6F2FF" stroke="#256D9B" stroke-width="1.8"/>
+<text x="490" y="917.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Mengirim Pesan / Kontak</text>
+<ellipse cx="1080" cy="175" rx="160" ry="34" fill="#E9F1FF" stroke="#12304A" stroke-width="1.8"/>
+<text x="1080" y="179.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Login Admin</text>
+<ellipse cx="1080" cy="257" rx="160" ry="34" fill="#E9F1FF" stroke="#12304A" stroke-width="1.8"/>
+<text x="1080" y="261.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Kelola Data Kepulauan</text>
+<ellipse cx="1080" cy="339" rx="160" ry="34" fill="#E9F1FF" stroke="#12304A" stroke-width="1.8"/>
+<text x="1080" y="343.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Kelola Data Pelabuhan</text>
+<ellipse cx="1080" cy="421" rx="160" ry="34" fill="#E9F1FF" stroke="#12304A" stroke-width="1.8"/>
+<text x="1080" y="425.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Kelola Lintasan / Rute</text>
+<ellipse cx="1080" cy="503" rx="160" ry="34" fill="#E9F1FF" stroke="#12304A" stroke-width="1.8"/>
+<text x="1080" y="507.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Kelola Armada Kapal</text>
+<ellipse cx="1080" cy="585" rx="160" ry="34" fill="#E9F1FF" stroke="#12304A" stroke-width="1.8"/>
+<text x="1080" y="589.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Kelola Jadwal Kapal</text>
+<ellipse cx="1080" cy="667" rx="160" ry="34" fill="#E9F1FF" stroke="#12304A" stroke-width="1.8"/>
+<text x="1080" y="671.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Kelola Status Operasional</text>
+<ellipse cx="1080" cy="749" rx="160" ry="34" fill="#E9F1FF" stroke="#12304A" stroke-width="1.8"/>
+<text x="1080" y="753.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Kelola Pengguna Admin</text>
+<ellipse cx="1080" cy="831" rx="160" ry="34" fill="#E9F1FF" stroke="#12304A" stroke-width="1.8"/>
+<text x="1080" y="835.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Kelola Informasi</text>
+<ellipse cx="1080" cy="913" rx="160" ry="34" fill="#E9F1FF" stroke="#12304A" stroke-width="1.8"/>
+<text x="1080" y="917.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Kelola Pengumuman</text>
+<ellipse cx="1080" cy="995" rx="160" ry="34" fill="#E9F1FF" stroke="#12304A" stroke-width="1.8"/>
+<text x="1080" y="999.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Melihat Pesan Masuk</text>
+<ellipse cx="1080" cy="1077" rx="160" ry="34" fill="#E9F1FF" stroke="#12304A" stroke-width="1.8"/>
+<text x="1080" y="1081.59" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F2942">Logout Admin</text>
+<circle cx="120" cy="492" r="15" fill="#ffffff" stroke="#12304A" stroke-width="2.2"/><line x1="120" y1="507" x2="120" y2="550" stroke="#12304A" stroke-width="2.2"/><line x1="96" y1="522" x2="144" y2="522" stroke="#12304A" stroke-width="2.2"/><line x1="120" y1="550" x2="100" y2="584" stroke="#12304A" stroke-width="2.2"/><line x1="120" y1="550" x2="140" y2="584" stroke="#12304A" stroke-width="2.2"/><text x="120" y="603.35" text-anchor="middle" font-size="15" font-weight="700" fill="#12304A">Pengunjung /</text><text x="120" y="622.85" text-anchor="middle" font-size="15" font-weight="700" fill="#12304A">Publik</text>
+<circle cx="1470" cy="574" r="15" fill="#ffffff" stroke="#12304A" stroke-width="2.2"/><line x1="1470" y1="589" x2="1470" y2="632" stroke="#12304A" stroke-width="2.2"/><line x1="1446" y1="604" x2="1494" y2="604" stroke="#12304A" stroke-width="2.2"/><line x1="1470" y1="632" x2="1450" y2="666" stroke="#12304A" stroke-width="2.2"/><line x1="1470" y1="632" x2="1490" y2="666" stroke="#12304A" stroke-width="2.2"/><text x="1470" y="695.1" text-anchor="middle" font-size="15" font-weight="700" fill="#12304A">Administrator</text>
+<text x="790" y="34" text-anchor="middle" font-size="22" font-weight="800" fill="#0F2942">Use Case Diagram — Portal Transportasi Laut Sumenep</text>
+<text x="790" y="56" text-anchor="middle" font-size="12.5" font-weight="500" fill="#475569">Disperkimhub Kabupaten Sumenep</text>
+</svg>
