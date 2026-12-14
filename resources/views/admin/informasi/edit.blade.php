@@ -1,157 +1,59 @@
+@extends('admin.layouts.app')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Informasi | LINTAS RAAS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+@section('title', 'Edit Informasi')
 
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #f3f6fb;
-            color: #172b4d;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: 45px auto;
-            padding: 0 20px;
-        }
-
-        .header { margin-bottom: 25px; }
-        .header h2 { font-size: 25px; margin-bottom: 8px; }
-        .header p { color: #718096; font-size: 14px; }
-
-        .form-card {
-            background: white;
-            padding: 30px;
-            border-radius: 14px;
-            box-shadow: 0 5px 20px rgba(20,40,80,.06);
-        }
-
-        label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 9px;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #dce3ed;
-            border-radius: 8px;
-            font: inherit;
-            font-size: 14px;
-            margin-bottom: 22px;
-        }
-
-        textarea { min-height: 180px; resize: vertical; }
-
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #174a82;
-        }
-
-        .preview {
-            width: 150px;
-            height: 100px;
-            object-fit: cover;
-            border-radius: 8px;
-            display: block;
-            margin-bottom: 15px;
-        }
-
-        .buttons { display: flex; gap: 12px; }
-
-        .btn {
-            padding: 12px 20px;
-            border-radius: 8px;
-            border: none;
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            text-decoration: none;
-        }
-
-        .btn-save { background: #12345a; color: white; }
-        .btn-back { background: #e8edf5; color: #334155; }
-
-        .error {
-            color: #dc2626;
-            font-size: 13px;
-            margin-top: -16px;
-            margin-bottom: 15px;
-        }
-    </style>
-</head>
-<body>
-
-<div class="container">
-
-    <div class="header">
-        <h2>Edit Informasi</h2>
-        <p>Perbarui informasi penyeberangan LINTAS RAAS.</p>
+@section('content')
+<div class="topbar">
+    <div>
+        <h1>Edit Informasi</h1>
+        <p>Perbarui data informasi yang tampil pada portal publik.</p>
     </div>
+    <a href="{{ route('admin.informasi.index') }}" class="btn btn-secondary">Kembali</a>
+</div>
 
-    <div class="form-card">
-
-        <form action="{{ route('admin.informasi.update', $informasi->id) }}"
-              method="POST"
-              enctype="multipart/form-data">
-
+<div class="content-card">
+    <div class="content-header">
+        <h2>Formulir Edit Informasi</h2>
+    </div>
+    <div class="card-body">
+        <form action="{{ route('admin.informasi.update', $informasi->id) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
-            <label>Judul Informasi</label>
-            <input type="text" name="judul"
-                   value="{{ old('judul', $informasi->judul) }}"
-                   placeholder="Masukkan judul informasi">
-
-            @error('judul')
-                <div class="error">{{ $message }}</div>
-            @enderror
-
-            <label>Isi Informasi</label>
-            <textarea name="isi" placeholder="Tuliskan informasi...">{{ old('isi', $informasi->isi) }}</textarea>
-
-            @error('isi')
-                <div class="error">{{ $message }}</div>
-            @enderror
-
-            <label>Gambar Saat Ini</label>
-
-            @if($informasi->gambar)
-                <img src="{{ asset('storage/'.$informasi->gambar) }}" class="preview" alt="Gambar informasi">
-            @else
-                <p style="font-size:13px;color:#718096;margin-bottom:15px;">Belum ada gambar.</p>
-            @endif
-
-            <label>Ganti Gambar (Opsional)</label>
-            <input type="file" name="gambar" accept="image/*">
-
-            @error('gambar')
-                <div class="error">{{ $message }}</div>
-            @enderror
-
-            <div class="buttons">
-                <button type="submit" class="btn btn-save">
-                    Simpan Perubahan
-                </button>
-
-                <a href="{{ route('admin.informasi.index') }}" class="btn btn-back">
-                    Kembali
-                </a>
+            <div class="form-group">
+                <label for="judul">Judul Informasi <span class="text-danger">*</span></label>
+                <input type="text" name="judul" id="judul" class="form-control"
+                       value="{{ old('judul', $informasi->judul) }}" required>
+                @error('judul') <span class="text-xs text-danger">{{ $message }}</span> @enderror
             </div>
 
-        </form>
+            <div class="form-group">
+                <label for="isi">Isi Informasi <span class="text-danger">*</span></label>
+                <textarea name="isi" id="isi" class="form-control" rows="6" required>{{ old('isi', $informasi->isi) }}</textarea>
+                @error('isi') <span class="text-xs text-danger">{{ $message }}</span> @enderror
+            </div>
 
+            @if($informasi->gambar)
+                <div class="form-group">
+                    <label>Gambar Saat Ini</label>
+                    <img src="{{ asset('storage/' . $informasi->gambar) }}" alt="Gambar informasi"
+                         style="width:180px;max-height:130px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;">
+                </div>
+            @endif
+
+            <div class="form-group">
+                <label for="gambar">Ganti Gambar (opsional)</label>
+                <input type="file" name="gambar" id="gambar" class="form-control" accept="image/*">
+                <small class="text-xs text-slate-500">Kosongkan jika tidak ingin mengganti gambar. Maksimal 2 MB.</small>
+                @error('gambar') <span class="text-xs text-danger">{{ $message }}</span> @enderror
+            </div>
+
+            <div class="flex items-center gap-2 pt-2">
+                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                <button type="reset" class="btn btn-secondary">Reset</button>
+                <a href="{{ route('admin.informasi.index') }}" class="btn btn-secondary">Batal</a>
+            </div>
+        </form>
     </div>
 </div>
-
-</body>
-</html>
+@endsection

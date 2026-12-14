@@ -91,6 +91,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Open+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) {
@@ -345,10 +347,10 @@
                     </button>
 
                     <div id="admin-profile-menu" class="hidden absolute right-0 mt-2 w-48 bg-surface border border-outline-variant rounded-md shadow-lg py-1 z-50">
-                        <button type="button" onclick="document.getElementById('admin-profile-menu').classList.add('hidden'); document.getElementById('admin-forgot-modal').classList.remove('hidden');"
+                        <button type="button" onclick="document.getElementById('admin-profile-menu').classList.add('hidden'); document.getElementById('admin-password-modal').classList.remove('hidden');"
                                 class="w-full px-4 py-2 text-left text-sm text-on-surface hover:bg-surface-container flex items-center gap-2">
                             <i data-lucide="key-round" class="w-4 h-4 text-secondary" aria-hidden="true"></i>
-                            <span>Lupa Sandi</span>
+                            <span>Ubah Password</span>
                         </button>
                         <div class="border-t border-outline-variant my-1"></div>
                         <form action="{{ route('admin.logout') }}" method="POST">
@@ -444,20 +446,49 @@
         }
     });
 
-    // Item 11: Add required (*) legend to admin forms
+    // Keterangan wajib diisi + tombol reset pada setiap formulir input
     document.querySelectorAll('main form').forEach(function (form) {
-        if (form.querySelector('input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], select, textarea')) {
-            if (!form.dataset.hasRequiredLegend && !form.closest('#admin-profile-dropdown-wrapper')) {
-                form.dataset.hasRequiredLegend = '1';
-                const legend = document.createElement('div');
-                legend.className = 'mb-4 px-3 py-2 rounded bg-slate-50 border border-slate-200 text-xs text-slate-600';
-                legend.innerHTML = '<span class="text-danger font-bold">*</span> <strong>Wajib diisi.</strong> Kolom tanpa tanda bintang (<span class="text-danger font-bold">*</span>) bersifat opsional (tidak wajib diisi).';
-                form.prepend(legend);
+        const hasInput = form.querySelector('input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], input[type="file"], select, textarea');
+        if (!hasInput) return;
+
+        // Legend wajib diisi
+        if (!form.dataset.hasRequiredLegend && !form.closest('#admin-profile-dropdown-wrapper')) {
+            form.dataset.hasRequiredLegend = '1';
+            const legend = document.createElement('div');
+            legend.className = 'mb-4 px-3 py-2 rounded bg-slate-50 border border-slate-200 text-xs text-slate-600';
+            legend.innerHTML = '<span class="text-danger font-bold">*</span> <strong>Wajib diisi.</strong> Kolom bertanda bintang merah wajib dilengkapi, kolom tanpa tanda bintang bersifat opsional.';
+            form.prepend(legend);
+        }
+
+        // Tambahkan keterangan "wajib diisi" pada setiap label bertanda bintang
+        form.querySelectorAll('label').forEach(function (label) {
+            if (label.dataset.wajibNote) return;
+            if (label.textContent.indexOf('*') !== -1 && !label.querySelector('.wajib-note')) {
+                const note = document.createElement('span');
+                note.className = 'wajib-note block text-[11px] font-normal text-danger';
+                note.textContent = '(wajib diisi)';
+                label.appendChild(note);
+                label.dataset.wajibNote = '1';
+            }
+        });
+
+        // Tombol reset untuk setiap form yang memiliki tombol submit
+        const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+        const hasReset = form.querySelector('button[type="reset"], input[type="reset"]');
+        if (submitBtn && !hasReset) {
+            const resetBtn = document.createElement('button');
+            resetBtn.type = 'reset';
+            resetBtn.className = 'btn btn-secondary';
+            resetBtn.innerHTML = '<span>Reset</span>';
+            if (submitBtn.tagName === 'BUTTON') {
+                submitBtn.insertAdjacentElement('afterend', resetBtn);
+            } else {
+                submitBtn.parentNode.insertBefore(resetBtn, submitBtn.nextSibling);
             }
         }
     });
 
-    // Items 12, 13, 14: Enhance every admin table with Search, Asc/Desc Sort, and Download CSV
+    // Peningkatan tabel admin: pencarian, urutkan, dan unduh PDF
     document.querySelectorAll('main table').forEach(function (table, idx) {
         if (table.dataset.enhanced) return;
         table.dataset.enhanced = '1';
@@ -483,7 +514,7 @@
         const downloadBtn = document.createElement('button');
         downloadBtn.type = 'button';
         downloadBtn.className = 'h-9 inline-flex items-center gap-1.5 px-3 rounded bg-primary text-white text-xs font-semibold hover:bg-secondary transition-colors cursor-pointer';
-        downloadBtn.innerHTML = '<span>Download CSV</span>';
+        downloadBtn.innerHTML = '<span>Download PDF</span>';
 
         actionsWrap.appendChild(sortHint);
         actionsWrap.appendChild(downloadBtn);
@@ -538,50 +569,119 @@
             });
         });
 
-        // Download CSV
+        // Download PDF rapi
         downloadBtn.addEventListener('click', function () {
-            const csvRows = [];
-            const allRows = table.querySelectorAll('tr');
-            allRows.forEach(function (row) {
-                if (row.style.display === 'none') return;
-                const cols = Array.from(row.querySelectorAll('th, td')).map(function (cell) {
-                    let text = cell.innerText.replace(/\s+/g, ' ').trim();
-                    text = text.replace(/"/g, '""');
-                    return '"' + text + '"';
-                });
-                csvRows.push(cols.join(','));
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                alert('Pustaka PDF belum termuat. Periksa koneksi internet Anda lalu coba lagi.');
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+
+            const title = (document.querySelector('main h1')?.innerText || document.title || 'Data Admin').trim();
+            const now = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
+
+            doc.setFontSize(16);
+            doc.setTextColor(18, 48, 74);
+            doc.text('DISPERKIMHUB KABUPATEN SUMENEP', 40, 40);
+            doc.setFontSize(11);
+            doc.setTextColor(71, 85, 105);
+            doc.text(title, 40, 58);
+            doc.setFontSize(9);
+            doc.text('Dicetak: ' + now + ' WIB', 40, 74);
+
+            const head = [];
+            const body = [];
+
+            Array.from(table.querySelectorAll('thead tr')).forEach(function (tr) {
+                head.push(Array.from(tr.querySelectorAll('th')).map(function (th) {
+                    return th.innerText.replace(/\s+/g, ' ').trim();
+                }));
             });
-            const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'data-admin-' + (idx + 1) + '.csv';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+
+            Array.from(tbody.querySelectorAll('tr')).forEach(function (row) {
+                if (row.style.display === 'none') return;
+                body.push(Array.from(row.querySelectorAll('td')).map(function (cell) {
+                    return cell.innerText.replace(/\s+/g, ' ').trim();
+                }));
+            });
+
+            if (body.length === 0) {
+                doc.setFontSize(11);
+                doc.text('Tidak ada data untuk diunduh.', 40, 100);
+            } else if (doc.autoTable) {
+                doc.autoTable({
+                    head: head,
+                    body: body,
+                    startY: 90,
+                    margin: { left: 40, right: 40 },
+                    styles: { fontSize: 8, cellPadding: 5, overflow: 'linebreak', textColor: [30, 41, 59] },
+                    headStyles: { fillColor: [18, 48, 74], textColor: 255, fontStyle: 'bold' },
+                    alternateRowStyles: { fillColor: [245, 247, 250] },
+                    columnStyles: { 0: { cellWidth: 30 } },
+                });
+            }
+
+            const totalPages = doc.internal.getNumberOfPages();
+            for (let i = 1; i <= totalPages; i++) {
+                doc.setPage(i);
+                doc.setFontSize(8);
+                doc.setTextColor(100, 116, 139);
+                doc.text('Halaman ' + i + ' dari ' + totalPages, doc.internal.pageSize.getWidth() - 100, doc.internal.pageSize.getHeight() - 20);
+            }
+
+            const safeName = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'data-admin';
+            doc.save('data-' + safeName + '.pdf');
         });
     });
 </script>
 
-<!-- Modal Lupa Sandi Admin -->
-<div id="admin-forgot-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+<!-- Modal Ubah Password Admin -->
+<div id="admin-password-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
     <div class="bg-surface border border-outline-variant rounded-md max-w-md w-full p-6 shadow-lg flex flex-col gap-4">
         <div class="flex items-center justify-between">
-            <h3 class="font-headline text-lg font-bold text-on-surface">Lupa Sandi</h3>
-            <button type="button" onclick="document.getElementById('admin-forgot-modal').classList.add('hidden')" class="text-on-surface-variant hover:text-on-surface">
+            <h3 class="font-headline text-lg font-bold text-on-surface">Ubah Password</h3>
+            <button type="button" onclick="document.getElementById('admin-password-modal').classList.add('hidden')" class="text-on-surface-variant hover:text-on-surface">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
         <p class="text-sm text-on-surface-variant leading-relaxed">
-            Untuk mereset kata sandi akun Administrator, silakan hubungi Super Administrator atau pengelola sistem Disperkimhub Kabupaten Sumenep.
+            Masukkan password lama Anda, lalu tentukan password baru.
         </p>
-        <div class="flex justify-end">
-            <button type="button" onclick="document.getElementById('admin-forgot-modal').classList.add('hidden')"
-                    class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-secondary">
-                Tutup
-            </button>
-        </div>
+
+        <form action="{{ route('admin.ubah-password') }}" method="POST" class="flex flex-col gap-3" data-no-enhance="1">
+            @csrf
+
+            <label class="flex flex-col gap-1">
+                <span class="font-label text-xs font-semibold text-on-surface">Masukkan Password Lama <span class="text-danger">*</span></span>
+                <input type="password" name="password_lama" required
+                       class="h-10 px-3 rounded border border-outline bg-surface text-on-surface text-sm focus:border-secondary focus:ring-1 focus:ring-secondary">
+            </label>
+
+            <label class="flex flex-col gap-1">
+                <span class="font-label text-xs font-semibold text-on-surface">Masukkan Password Baru <span class="text-danger">*</span></span>
+                <input type="password" name="password_baru" required minlength="6"
+                       class="h-10 px-3 rounded border border-outline bg-surface text-on-surface text-sm focus:border-secondary focus:ring-1 focus:ring-secondary">
+            </label>
+
+            <label class="flex flex-col gap-1">
+                <span class="font-label text-xs font-semibold text-on-surface">Konfirmasi Password Baru <span class="text-danger">*</span></span>
+                <input type="password" name="password_baru_confirmation" required minlength="6"
+                       class="h-10 px-3 rounded border border-outline bg-surface text-on-surface text-sm focus:border-secondary focus:ring-1 focus:ring-secondary">
+            </label>
+
+            <span class="text-[11px] text-danger">(wajib diisi)</span>
+
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button type="reset" class="px-4 py-2 rounded border border-outline bg-surface text-on-surface text-xs font-semibold hover:bg-background">
+                    Reset
+                </button>
+                <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-secondary">
+                    Simpan Password Baru
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 @stack('scripts')

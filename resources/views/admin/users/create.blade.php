@@ -38,6 +38,14 @@
             </div>
 
             <div style="margin-bottom: 18px;">
+                <label for="email" class="form-label">Email Verifikasi (untuk lupa sandi)</label>
+                <input type="email" name="email" id="email" class="form-control"
+                       placeholder="Contoh: admin@disperkimhub.sumenep.go.id"
+                       value="{{ old('email') }}">
+                <small class="text-slate-500 text-xs">Opsional. Digunakan untuk menerima kode verifikasi saat lupa sandi.</small>
+            </div>
+
+            <div style="margin-bottom: 18px;">
                 <label for="password" class="form-label">Kata Sandi (Password) *</label>
                 <input type="password" name="password" id="password" class="form-control"
                        placeholder="Minimal 6 karakter" required>

@@ -73,6 +73,14 @@ Route::middleware('guest:admin')->group(function () {
     Route::post('/admin/login', [AdminController::class, 'prosesLogin'])
         ->name('admin.prosesLogin');
 
+    // LUPA SANDI: KIRIM KODE VERIFIKASI KE EMAIL
+    Route::post('/admin/forgot-password', [AdminController::class, 'kirimKodeReset'])
+        ->name('admin.forgot.send');
+
+    // LUPA SANDI: VERIFIKASI KODE & SIMPAN SANDI BARU
+    Route::post('/admin/forgot-password/verify', [AdminController::class, 'verifikasiReset'])
+        ->name('admin.forgot.verify');
+
 });
 
 
@@ -81,7 +89,7 @@ Route::middleware('guest:admin')->group(function () {
 // ROUTE ADMIN (WAJIB LOGIN)
 // ==========================================
 
-Route::middleware('auth:admin')
+Route::middleware(['auth:admin', 'nocache'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
@@ -128,8 +136,18 @@ Route::middleware('auth:admin')
         Route::get('/pesan-masuk', [PesanMasukController::class, 'index'])
             ->name('pesan-masuk.index');
 
+        Route::get('/pesan-masuk/{id}', [PesanMasukController::class, 'show'])
+            ->name('pesan-masuk.show');
+
+        Route::post('/pesan-masuk/{id}/balas', [PesanMasukController::class, 'reply'])
+            ->name('pesan-masuk.reply');
+
         Route::delete('/pesan-masuk/{id}', [PesanMasukController::class, 'destroy'])
             ->name('pesan-masuk.destroy');
+
+        // UBAH PASSWORD ADMIN
+        Route::post('/ubah-password', [AdminController::class, 'ubahPassword'])
+            ->name('ubah-password');
 
         // LOGOUT
         Route::post('/logout', [AdminController::class, 'logout'])

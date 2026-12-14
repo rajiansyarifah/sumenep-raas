@@ -47,6 +47,25 @@ class PesanMasukController extends Controller
         return view('admin.pesan-masuk.show', compact('pesanMasuk'));
     }
 
+    // Membalas pesan/komentar pengunjung
+    public function reply(Request $request, $id)
+    {
+        $pesanMasuk = PesanMasuk::findOrFail($id);
+
+        $data = $request->validate([
+            'balasan' => 'required|string',
+        ]);
+
+        $pesanMasuk->update([
+            'balasan' => $data['balasan'],
+            'balasan_at' => now(),
+            'status' => 'Sudah Dibaca',
+        ]);
+
+        return redirect()->route('admin.pesan-masuk.show', $pesanMasuk->id)
+            ->with('success', 'Balasan berhasil dikirim dan akan tampil pada halaman kontak.');
+    }
+
     // Menghapus pesan
     public function destroy($id)
     {

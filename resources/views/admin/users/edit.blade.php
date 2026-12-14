@@ -36,6 +36,14 @@
                        value="{{ old('username', $user->username) }}" required>
             </div>
 
+            <div style="margin-bottom: 22px;">
+                <label for="email" class="form-label">Email Verifikasi (untuk lupa sandi)</label>
+                <input type="email" name="email" id="email" class="form-control"
+                       value="{{ old('email', $user->email) }}"
+                       placeholder="Contoh: admin@disperkimhub.sumenep.go.id">
+                <small class="text-slate-500 text-xs">Opsional. Digunakan untuk menerima kode verifikasi saat lupa sandi.</small>
+            </div>
+
             <div style="display: flex; gap: 10px;">
                 <button type="submit" class="btn btn-primary">
                     💾 Simpan Perubahan

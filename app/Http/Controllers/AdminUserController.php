@@ -25,6 +25,7 @@ class AdminUserController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'username' => 'required|string|max:100|unique:admins,username',
+            'email' => 'nullable|email|max:255|unique:admins,email',
             'password' => 'required|string|min:6|confirmed',
         ]);
 
@@ -49,6 +50,7 @@ class AdminUserController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'username' => 'required|string|max:100|unique:admins,username,' . $user->id,
+            'email' => 'nullable|email|max:255|unique:admins,email,' . $user->id,
             'password' => 'nullable|string|min:6|confirmed',
         ]);
 

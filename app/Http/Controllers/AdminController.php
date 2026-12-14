@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use App\Models\Admin;
 use App\Models\Wilayah;
 use App\Models\Pelabuhan;
 use App\Models\Lintasan;
@@ -42,6 +46,102 @@ class AdminController extends Controller
         return back()
             ->withInput($request->only('username'))
             ->with('error', 'Username atau password salah!');
+    }
+
+    // Mengirim kode verifikasi email untuk reset password
+    public function kirimKodeReset(Request $request)
+    {
+        $data = $request->validate([
+            'email' => 'required|email',
+        ]);
+
+        $admin = Admin::where('email', $data['email'])->first();
+
+        if (! $admin) {
+            return back()
+                ->withInput()
+                ->with('error', 'Email tidak terdaftar pada akun administrator.');
+        }
+
+        $kode = (string) random_int(100000, 999999);
+
+        Cache::put('admin_reset_' . strtolower($admin->email), [
+            'code' => $kode,
+            'id' => $admin->id,
+        ], now()->addMinutes(15));
+
+        try {
+            Mail::raw(
+                "Kode verifikasi reset password akun Administrator Disperkimhub Sumenep:\n\n"
+                . $kode . "\n\nKode ini berlaku selama 15 menit. Jangan bagikan kode ini kepada siapa pun.",
+                function ($message) use ($admin) {
+                    $message->to($admin->email)
+                        ->subject('Kode Verifikasi Reset Password Admin');
+                }
+            );
+        } catch (\Throwable $e) {
+            // Abaikan kegagalan pengiriman mail lokal, kode tetap tersimpan.
+        }
+
+        return back()
+            ->with('success', 'Kode verifikasi telah dikirim ke email ' . $admin->email . '. Periksa kotak masuk Anda.')
+            ->with('reset_email', $admin->email)
+            ->with('reset_step', 'verify');
+    }
+
+    // Verifikasi kode & simpan password baru
+    public function verifikasiReset(Request $request)
+    {
+        $data = $request->validate([
+            'email' => 'required|email',
+            'kode' => 'required|string',
+            'password' => 'required|string|min:6|confirmed',
+        ]);
+
+        $email = strtolower($data['email']);
+        $cached = Cache::get('admin_reset_' . $email);
+
+        if (! $cached || (string) $cached['code'] !== (string) $data['kode']) {
+            return back()
+                ->withInput()
+                ->with('error', 'Kode verifikasi tidak valid atau sudah kedaluwarsa.')
+                ->with('reset_email', $data['email'])
+                ->with('reset_step', 'verify');
+        }
+
+        $admin = Admin::find($cached['id']);
+
+        if (! $admin) {
+            return back()->with('error', 'Akun administrator tidak ditemukan.');
+        }
+
+        $admin->update(['password' => Hash::make($data['password'])]);
+        Cache::forget('admin_reset_' . $email);
+
+        return redirect()->route('admin.login')
+            ->with('success', 'Password berhasil diperbarui. Silakan masuk dengan password baru Anda.');
+    }
+
+    // Mengubah password admin yang sedang login
+    public function ubahPassword(Request $request)
+    {
+        $data = $request->validate([
+            'password_lama' => 'required|string',
+            'password_baru' => 'required|string|min:6|confirmed',
+        ], [
+            'password_baru.confirmed' => 'Konfirmasi password baru tidak cocok.',
+            'password_baru.min' => 'Password baru minimal 6 karakter.',
+        ]);
+
+        $admin = Auth::guard('admin')->user();
+
+        if (! Hash::check($data['password_lama'], $admin->password)) {
+            return back()->with('error', 'Password lama yang Anda masukkan salah.');
+        }
+
+        $admin->update(['password' => Hash::make($data['password_baru'])]);
+
+        return back()->with('success', 'Password berhasil diperbarui. Gunakan password baru pada login berikutnya.');
     }
 
     // Menampilkan dashboard admin bergaya Tabler Modern
@@ -144,9 +244,10 @@ class AdminController extends Controller
     {
         Auth::guard('admin')->logout();
 
-        $request->session()->flush();
+        $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/admin/login');
+        return redirect('/admin/login')
+            ->with('success', 'Anda telah keluar dari sesi. Silakan masuk kembali.');
     }
 }

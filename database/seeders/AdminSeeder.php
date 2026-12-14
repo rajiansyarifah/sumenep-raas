@@ -14,6 +14,7 @@ class AdminSeeder extends Seeder
             ['username' => 'admin'],
             [
                 'name' => 'Administrator',
+                'email' => 'admin@disperkimhub.sumenep.go.id',
                 'password' => Hash::make('raas12345'),
             ]
         );

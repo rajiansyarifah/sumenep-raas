@@ -398,6 +398,33 @@
     }
     updateRealtimeClock();
     setInterval(updateRealtimeClock, 1000);
+
+    // Keterangan wajib diisi & tombol reset pada formulir publik
+    document.querySelectorAll('main form').forEach(function (form) {
+        const hasInput = form.querySelector('input[type="text"], input[type="email"], input[type="search"], select, textarea');
+        if (!hasInput) return;
+
+        form.querySelectorAll('label').forEach(function (label) {
+            if (label.dataset.wajibNote) return;
+            if (label.textContent.indexOf('*') !== -1 && !label.querySelector('.wajib-note')) {
+                const note = document.createElement('span');
+                note.className = 'wajib-note block text-[11px] font-normal text-danger';
+                note.textContent = '(wajib diisi)';
+                label.appendChild(note);
+                label.dataset.wajibNote = '1';
+            }
+        });
+
+        const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+        const hasReset = form.querySelector('button[type="reset"], input[type="reset"]');
+        if (submitBtn && !hasReset) {
+            const resetBtn = document.createElement('button');
+            resetBtn.type = 'reset';
+            resetBtn.className = 'h-10 inline-flex items-center justify-center gap-2 px-5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-100 transition-colors';
+            resetBtn.textContent = 'Reset';
+            submitBtn.insertAdjacentElement('afterend', resetBtn);
+        }
+    });
 </script>
 @stack('scripts')
 </body>

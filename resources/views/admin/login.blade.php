@@ -89,6 +89,12 @@
                 </div>
             @endif
 
+            @if(session('success'))
+                <div class="p-3 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-sm">
+                    {{ session('success') }}
+                </div>
+            @endif
+
             @if($errors->any())
                 <div class="p-3 rounded bg-danger-container text-on-danger-container text-sm">
                     {{ $errors->first() }}
@@ -102,6 +108,7 @@
                     <span class="font-label text-xs font-semibold text-on-surface">Login (Username / Email) <span class="text-danger">*</span></span>
                     <input type="text" name="username" value="{{ old('username') }}" placeholder="Masukkan username atau email" required autofocus
                            class="h-10 px-3 rounded border border-outline bg-surface text-on-surface text-sm focus:border-secondary focus:ring-1 focus:ring-secondary">
+                    <span class="text-[11px] font-normal text-danger">(wajib diisi)</span>
                 </label>
 
                 <div class="flex flex-col gap-1.5">
@@ -115,16 +122,13 @@
                             <i data-lucide="eye-off" class="w-4 h-4 hidden" id="eye-icon-closed"></i>
                         </button>
                     </div>
+                    <span class="text-[11px] font-normal text-danger">(wajib diisi)</span>
                 </div>
 
-                <div class="flex items-center justify-between gap-2 text-xs">
-                    <label class="inline-flex items-center gap-2 cursor-pointer text-on-surface-variant">
-                        <input type="checkbox" name="remember" value="1" class="rounded border-outline text-primary focus:ring-secondary">
-                        <span>Remember Me</span>
-                    </label>
+                <div class="flex items-center justify-end gap-2 text-xs">
                     <button type="button" onclick="document.getElementById('forgot-password-modal').classList.remove('hidden')"
                             class="font-semibold text-secondary hover:underline">
-                        Forgot Password?
+                        Lupa Password?
                     </button>
                 </div>
 
@@ -142,8 +146,12 @@
         </div>
     </div>
 
-    <!-- Modal Forgot Password -->
-    <div id="forgot-password-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <!-- Modal Lupa Password dengan Verifikasi Email -->
+    @php
+        $resetStep = session('reset_step', 'email');
+        $resetEmail = session('reset_email', old('email'));
+    @endphp
+    <div id="forgot-password-modal" class="{{ $resetStep === 'verify' ? '' : 'hidden' }} fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
         <div class="bg-surface border border-outline-variant rounded-md max-w-md w-full p-6 shadow-lg flex flex-col gap-4">
             <div class="flex items-center justify-between">
                 <h3 class="font-headline text-lg font-bold text-on-surface">Lupa Password</h3>
@@ -151,12 +159,75 @@
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <p class="text-sm text-on-surface-variant leading-relaxed">
-                Untuk mengatur ulang kata sandi akun Administrator Disperkimhub Sumenep, silakan hubungi Super Administrator atau tim IT Disperkimhub melalui kontak resmi instansi.
-            </p>
-            <div class="flex justify-end">
+
+            @if($resetStep === 'verify')
+                <p class="text-sm text-on-surface-variant leading-relaxed">
+                    Kode verifikasi telah dikirim ke email <strong>{{ $resetEmail }}</strong>. Masukkan kode tersebut beserta password baru Anda.
+                </p>
+
+                <form action="{{ route('admin.forgot.verify') }}" method="POST" class="flex flex-col gap-3">
+                    @csrf
+                    <input type="hidden" name="email" value="{{ $resetEmail }}">
+
+                    <label class="flex flex-col gap-1">
+                        <span class="font-label text-xs font-semibold text-on-surface">Kode Verifikasi Email <span class="text-danger">*</span></span>
+                        <input type="text" name="kode" inputmode="numeric" maxlength="6" required placeholder="6 digit kode"
+                               class="h-10 px-3 rounded border border-outline bg-surface text-on-surface text-sm tracking-widest focus:border-secondary focus:ring-1 focus:ring-secondary">
+                        <span class="text-[11px] font-normal text-danger">(wajib diisi)</span>
+                    </label>
+
+                    <label class="flex flex-col gap-1">
+                        <span class="font-label text-xs font-semibold text-on-surface">Password Baru <span class="text-danger">*</span></span>
+                        <input type="password" name="password" required minlength="6" placeholder="Minimal 6 karakter"
+                               class="h-10 px-3 rounded border border-outline bg-surface text-on-surface text-sm focus:border-secondary focus:ring-1 focus:ring-secondary">
+                        <span class="text-[11px] font-normal text-danger">(wajib diisi)</span>
+                    </label>
+
+                    <label class="flex flex-col gap-1">
+                        <span class="font-label text-xs font-semibold text-on-surface">Konfirmasi Password Baru <span class="text-danger">*</span></span>
+                        <input type="password" name="password_confirmation" required minlength="6" placeholder="Ulangi password baru"
+                               class="h-10 px-3 rounded border border-outline bg-surface text-on-surface text-sm focus:border-secondary focus:ring-1 focus:ring-secondary">
+                        <span class="text-[11px] font-normal text-danger">(wajib diisi)</span>
+                    </label>
+
+                    <div class="flex items-center justify-end gap-2 pt-1">
+                        <button type="reset" class="px-4 py-2 rounded border border-outline bg-surface text-on-surface text-xs font-semibold hover:bg-background">
+                            Reset
+                        </button>
+                        <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-secondary">
+                            Verifikasi &amp; Simpan
+                        </button>
+                    </div>
+                </form>
+            @else
+                <p class="text-sm text-on-surface-variant leading-relaxed">
+                    Masukkan email administrator yang terdaftar. Sistem akan mengirimkan kode verifikasi ke email tersebut sebelum password dapat diubah.
+                </p>
+
+                <form action="{{ route('admin.forgot.send') }}" method="POST" class="flex flex-col gap-3">
+                    @csrf
+
+                    <label class="flex flex-col gap-1">
+                        <span class="font-label text-xs font-semibold text-on-surface">Email Administrator <span class="text-danger">*</span></span>
+                        <input type="email" name="email" value="{{ $resetEmail }}" required placeholder="nama@disperkimhub.sumenep.go.id"
+                               class="h-10 px-3 rounded border border-outline bg-surface text-on-surface text-sm focus:border-secondary focus:ring-1 focus:ring-secondary">
+                        <span class="text-[11px] font-normal text-danger">(wajib diisi)</span>
+                    </label>
+
+                    <div class="flex items-center justify-end gap-2 pt-1">
+                        <button type="reset" class="px-4 py-2 rounded border border-outline bg-surface text-on-surface text-xs font-semibold hover:bg-background">
+                            Reset
+                        </button>
+                        <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-secondary">
+                            Kirim Kode Verifikasi
+                        </button>
+                    </div>
+                </form>
+            @endif
+
+            <div class="flex justify-end border-t border-outline-variant pt-3">
                 <button type="button" onclick="document.getElementById('forgot-password-modal').classList.add('hidden')"
-                        class="px-4 py-2 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-secondary">
+                        class="px-4 py-2 rounded border border-outline bg-surface text-on-surface text-xs font-semibold hover:bg-background">
                     Tutup
                 </button>
             </div>

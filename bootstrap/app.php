@@ -19,6 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // Pengguna yang sudah login sebagai admin diarahkan ke dashboard
         $middleware->redirectUsersTo('/admin/dashboard');
 
+        $middleware->alias([
+            'nocache' => \App\Http\Middleware\PreventBackHistory::class,
+        ]);
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

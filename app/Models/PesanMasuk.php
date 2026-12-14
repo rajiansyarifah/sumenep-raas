@@ -13,6 +13,15 @@ class PesanMasuk extends Model
         'email',
         'subjek',
         'pesan',
+        'balasan',
+        'balasan_at',
         'status',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'balasan_at' => 'datetime',
+        ];
+    }
 }
