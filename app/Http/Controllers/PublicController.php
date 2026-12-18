@@ -234,7 +234,10 @@ class PublicController extends Controller
     // Halaman Kontak
     public function kontak()
     {
-        $komentars = \App\Models\PesanMasuk::latest()->get();
+        $komentars = \App\Models\PesanMasuk::whereNull('parent_id')
+            ->with('replies')
+            ->latest()
+            ->get();
         return view('kontak', compact('komentars'));
     }
 }

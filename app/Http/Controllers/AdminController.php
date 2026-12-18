@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Models\Admin;
 use App\Models\Wilayah;
@@ -60,7 +61,8 @@ class AdminController extends Controller
         if (! $admin) {
             return back()
                 ->withInput()
-                ->with('error', 'Email tidak terdaftar pada akun administrator.');
+                ->with('reset_open', true)
+                ->with('reset_error', 'Email tidak terdaftar pada akun administrator.');
         }
 
         $kode = (string) random_int(100000, 999999);
@@ -69,6 +71,8 @@ class AdminController extends Controller
             'code' => $kode,
             'id' => $admin->id,
         ], now()->addMinutes(15));
+
+        $isLogMailer = config('mail.default') === 'log';
 
         try {
             Mail::raw(
@@ -80,13 +84,32 @@ class AdminController extends Controller
                 }
             );
         } catch (\Throwable $e) {
-            // Abaikan kegagalan pengiriman mail lokal, kode tetap tersimpan.
+            Log::error('Gagal mengirim email reset password admin: ' . $e->getMessage());
+
+            if (! app()->environment('local')) {
+                return back()
+                    ->withInput()
+                    ->with('reset_open', true)
+                    ->with('reset_error', 'Gagal mengirim email verifikasi. Pastikan konfigurasi SMTP sudah benar.');
+            }
+
+            return back()
+                ->withInput()
+                ->with('reset_open', true)
+                ->with('reset_error', 'Gagal mengirim email verifikasi (' . $e->getMessage() . '). Periksa konfigurasi MAIL_* di file .env.');
         }
 
-        return back()
+        $response = back()
             ->with('success', 'Kode verifikasi telah dikirim ke email ' . $admin->email . '. Periksa kotak masuk Anda.')
             ->with('reset_email', $admin->email)
-            ->with('reset_step', 'verify');
+            ->with('reset_step', 'verify')
+            ->with('reset_open', true);
+
+        if ($isLogMailer && app()->environment('local')) {
+            $response->with('reset_dev_code', $kode);
+        }
+
+        return $response;
     }
 
     // Verifikasi kode & simpan password baru
@@ -104,15 +127,18 @@ class AdminController extends Controller
         if (! $cached || (string) $cached['code'] !== (string) $data['kode']) {
             return back()
                 ->withInput()
-                ->with('error', 'Kode verifikasi tidak valid atau sudah kedaluwarsa.')
+                ->with('reset_error', 'Kode verifikasi tidak valid atau sudah kedaluwarsa.')
                 ->with('reset_email', $data['email'])
-                ->with('reset_step', 'verify');
+                ->with('reset_step', 'verify')
+                ->with('reset_open', true);
         }
 
         $admin = Admin::find($cached['id']);
 
         if (! $admin) {
-            return back()->with('error', 'Akun administrator tidak ditemukan.');
+            return back()
+                ->with('reset_open', true)
+                ->with('reset_error', 'Akun administrator tidak ditemukan.');
         }
 
         $admin->update(['password' => Hash::make($data['password'])]);

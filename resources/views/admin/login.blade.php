@@ -150,8 +150,9 @@
     @php
         $resetStep = session('reset_step', 'email');
         $resetEmail = session('reset_email', old('email'));
+        $resetOpen = session('reset_open', false) || $resetStep === 'verify' || $errors->has('kode') || $errors->has('password');
     @endphp
-    <div id="forgot-password-modal" class="{{ $resetStep === 'verify' ? '' : 'hidden' }} fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div id="forgot-password-modal" class="{{ $resetOpen ? '' : 'hidden' }} fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
         <div class="bg-surface border border-outline-variant rounded-md max-w-md w-full p-6 shadow-lg flex flex-col gap-4">
             <div class="flex items-center justify-between">
                 <h3 class="font-headline text-lg font-bold text-on-surface">Lupa Password</h3>
@@ -160,10 +161,28 @@
                 </button>
             </div>
 
+            @if(session('reset_error'))
+                <div class="p-3 rounded border border-red-200 bg-red-50 text-xs text-red-700 font-medium">
+                    {{ session('reset_error') }}
+                </div>
+            @endif
+
+            @if($errors->any() && $resetOpen)
+                <div class="p-3 rounded border border-red-200 bg-red-50 text-xs text-red-700">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+
             @if($resetStep === 'verify')
                 <p class="text-sm text-on-surface-variant leading-relaxed">
                     Kode verifikasi telah dikirim ke email <strong>{{ $resetEmail }}</strong>. Masukkan kode tersebut beserta password baru Anda.
                 </p>
+
+                @if(session('reset_dev_code'))
+                    <div class="p-3 rounded border border-amber-200 bg-amber-50 text-xs text-amber-800 leading-relaxed">
+                        <strong>Mode Lokal (MAIL_MAILER=log):</strong> Email tidak dikirim ke inbox Gmail, melainkan dicatat di <code>storage/logs/laravel.log</code>. Kode verifikasi Anda: <strong class="tracking-widest text-sm">{{ session('reset_dev_code') }}</strong>
+                    </div>
+                @endif
 
                 <form action="{{ route('admin.forgot.verify') }}" method="POST" class="flex flex-col gap-3">
                     @csrf

@@ -96,8 +96,8 @@
                     Akses jadwal keberangkatan kapal, informasi pelabuhan, rute penyeberangan antar-pulau, dan pengumuman operasional Disperkimhub Kabupaten Sumenep.
                 </p>
                 <div class="animate-hero animate-hero-delay-3 flex flex-wrap items-center gap-3 pt-2">
-                    <a href="{{ route('jadwal') }}" class="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white text-navy text-sm font-semibold hover:bg-sky-50 transition-colors shadow-sm">
-                        <span>Silahkan memencet Jadwal Kapal untuk melihat jadwal kapal</span>
+                    <a href="#" class="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white text-navy text-sm font-semibold hover:bg-sky-50 transition-colors shadow-sm">
+                        <span>Pilih Jadwal Kapal</span>
                         <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
                     </a>
                     <a href="{{ route('pelabuhan') }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-white/60 bg-navy/40 text-white text-sm font-semibold hover:bg-white/15 transition-colors">

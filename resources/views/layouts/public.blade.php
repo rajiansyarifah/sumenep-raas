@@ -399,21 +399,10 @@
     updateRealtimeClock();
     setInterval(updateRealtimeClock, 1000);
 
-    // Keterangan wajib diisi & tombol reset pada formulir publik
+    // Tombol reset pada formulir publik
     document.querySelectorAll('main form').forEach(function (form) {
         const hasInput = form.querySelector('input[type="text"], input[type="email"], input[type="search"], select, textarea');
         if (!hasInput) return;
-
-        form.querySelectorAll('label').forEach(function (label) {
-            if (label.dataset.wajibNote) return;
-            if (label.textContent.indexOf('*') !== -1 && !label.querySelector('.wajib-note')) {
-                const note = document.createElement('span');
-                note.className = 'wajib-note block text-[11px] font-normal text-danger';
-                note.textContent = '(wajib diisi)';
-                label.appendChild(note);
-                label.dataset.wajibNote = '1';
-            }
-        });
 
         const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
         const hasReset = form.querySelector('button[type="reset"], input[type="reset"]');

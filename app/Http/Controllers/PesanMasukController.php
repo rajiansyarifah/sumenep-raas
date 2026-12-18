@@ -10,7 +10,7 @@ class PesanMasukController extends Controller
     // Menampilkan semua pesan untuk admin
     public function index()
     {
-        $pesanMasuks = PesanMasuk::latest()->get();
+        $pesanMasuks = PesanMasuk::whereNull('parent_id')->latest()->get();
 
         return view('admin.pesan-masuk.index', compact('pesanMasuks'));
     }
@@ -84,13 +84,41 @@ class PesanMasukController extends Controller
 
         $data = $request->validate([
             'nama' => 'required|string|max:255',
-            'subjek' => 'required|string|max:255',
+            'subjek' => 'nullable|string|max:255',
             'pesan' => 'required|string',
         ]);
 
-        $pesanMasuk->update($data);
+        $pesanMasuk->update([
+            'nama' => $data['nama'],
+            'subjek' => $data['subjek'] ?? $pesanMasuk->subjek,
+            'pesan' => $data['pesan'],
+        ]);
 
         return redirect()->back()->with('success', 'Komentar berhasil diperbarui.');
+    }
+
+    // Membalas komentar dari halaman kontak publik (oleh pengunjung maupun admin)
+    public function replyPublic(Request $request, $id)
+    {
+        $parent = PesanMasuk::findOrFail($id);
+
+        $data = $request->validate([
+            'nama' => 'required|string|max:255',
+            'email' => 'nullable|email|max:255',
+            'pesan' => 'required|string',
+        ]);
+
+        PesanMasuk::create([
+            'parent_id' => $parent->parent_id ?? $parent->id,
+            'nama' => $data['nama'],
+            'email' => $data['email'] ?? null,
+            'subjek' => 'Balasan: ' . ($parent->subjek ?? 'Komentar'),
+            'pesan' => $data['pesan'],
+            'status' => 'Sudah Dibaca',
+            'is_admin' => auth('admin')->check(),
+        ]);
+
+        return redirect()->back()->with('success', 'Balasan komentar berhasil dikirim.');
     }
 
     // Menghapus komentar dari halaman kontak publik
