@@ -54,8 +54,6 @@ Route::get('/kontak', [PublicController::class, 'kontak'])->name('kontak');
 // FORM PESAN MASUK / KOMENTAR DARI PUBLIK
 Route::post('/pesan-masuk', [PesanMasukController::class, 'store'])
     ->name('pesan-masuk.store');
-Route::post('/pesan-masuk/{id}/balas', [PesanMasukController::class, 'replyPublic'])
-    ->name('pesan-masuk.reply-public');
 Route::put('/pesan-masuk/{id}', [PesanMasukController::class, 'updatePublic'])
     ->name('pesan-masuk.update');
 Route::delete('/pesan-masuk/{id}', [PesanMasukController::class, 'destroyPublic'])
